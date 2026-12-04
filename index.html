@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PEAK AWARDS 2026 — Голосование сообщества</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -906,7 +907,7 @@
                 <span>• Все права защищены</span>
             </div>
             <div class="flex items-center gap-4">
-                <span>Нажми <kbd class="px-2 py-0.5 rounded bg-white/10 text-gray-300 font-mono">F8</kbd> для входа в панель организатора</span>
+                <span>Нажми <kbd class="px-2 py-0.5 rounded bg-white/10 text-gray-300 font-mono">F8</kbd> для входа организатора через Google</span>
             </div>
         </div>
     </footer>
@@ -930,6 +931,13 @@
                     <p id="vote-modal-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed">
                         Описание категории
                     </p>
+                    <div id="vote-auth-controls" class="mt-3 flex flex-wrap items-center gap-3 text-xs">
+                        <span id="vote-auth-status" class="text-gray-400">Для голосования войдите через Google</span>
+                        <button id="google-signin-btn" type="button" onclick="signInWithGoogle()" class="px-3 py-1.5 rounded-lg border border-gold/40 bg-gold/10 text-gold-light hover:bg-gold/20">
+                            <i class="fa-brands fa-google mr-1"></i> Войти через Google
+                        </button>
+                        <button id="google-signout-btn" type="button" onclick="signOutGoogle()" class="hidden px-3 py-1.5 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10">Выйти</button>
+                    </div>
                 </div>
 
                 <!-- Right Faceted Golden Trophy Emblem -->
@@ -968,24 +976,16 @@
                 </button>
             </div>
 
-            <form id="admin-login-form" class="space-y-4">
-                <div>
-                    <label for="admin-password-input" class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Пароль</label>
-                    <input
-                        id="admin-password-input"
-                        type="password"
-                        autocomplete="off"
-                        placeholder="Введите код доступа..."
-                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/30 text-white placeholder-gray-600 focus:outline-none focus:border-gold text-sm tracking-widest"
-                    />
-                    <p id="admin-login-error" class="text-xs text-red-400 mt-2 hidden">Неверный пароль. Попробуйте снова.</p>
+            <div class="space-y-4">
+                <p class="text-sm text-gray-300">Войдите через Google. Панель организатора доступна только подтверждённому аккаунту kattaevamir7@gmail.com.</p>
+                <p id="admin-login-error" class="text-xs text-red-400 hidden">Этот Google-аккаунт не имеет доступа к панели организатора.</p>
+                <button type="button" onclick="signInWithGoogle()" class="w-full btn-gold px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer inline-flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-google"></i> Войти через Google
+                </button>
+                <div class="flex justify-end pt-2">
+                    <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl text-xs text-gray-400 hover:text-white cursor-pointer">Закрыть</button>
                 </div>
-
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl text-xs text-gray-400 hover:text-white cursor-pointer">Отмена</button>
-                    <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">Войти</button>
-                </div>
-            </form>
+            </div>
         </div>
 
         <!-- Admin Results Dashboard -->
@@ -1456,7 +1456,7 @@
                 { id: "freak-5", name: "Germuha86", subtitle: "Участник сообщества", portrait: "germuha86" }
             ],
             "High aura": [
-                { id: "aura-1", name: "molypsis", subtitle: "Аура года", portrait: "molypsis", resourceUrl: "https://disk.yandex.ru/d/dFN-8I_pyUUCtg" },
+                { id: "aura-1", name: "molypsis", subtitle: "Аура года", portrait: "molypsis" },
                 { id: "aura-2", name: "Crimson", subtitle: "Аура года", portrait: "crimson" },
                 { id: "aura-3", name: "Zubl1k", subtitle: "Аура года", portrait: "zubl1k" },
                 { id: "aura-4", name: "gyrdyyu", subtitle: "Аура года", portrait: "gyrdyyu" }
@@ -1466,7 +1466,7 @@
                 { id: "meme-2", name: "КОМУУУ??", subtitle: "probel", portrait: "probel" },
                 { id: "meme-3", name: "Деревня Москва", subtitle: "gyrdyyu", portrait: "gyrdyyu" },
                 { id: "meme-4", name: "Фронталка", subtitle: "Zubl1k", portrait: "zubl1k" },
-                { id: "meme-5", name: "Мама Коко", subtitle: "Zubl1k", portrait: "zubl1k", resourceUrl: "https://disk.yandex.ru/i/X_RU7GfbN03IHg" },
+                { id: "meme-5", name: "Мама Коко", subtitle: "Zubl1k", portrait: "zubl1k" },
                 { id: "meme-6", name: "Компенсация за красные бананы", subtitle: "probel", portrait: "probel" },
                 { id: "meme-7", name: "Ардорчек", subtitle: "Germuha86", portrait: "germuha86" }
             ],
@@ -1690,56 +1690,101 @@
             }
         ];
 
-        // Storage keys
-        const USER_VOTES_KEY = "peak_awards_2026_user_votes_v2";
-        const VOTE_TALLIES_KEY = "peak_awards_2026_vote_tallies_v2";
+        // Supabase: shared authentication and voting storage
+        const SUPABASE_URL = "https://mgzyxtofyzqrowetgqlk.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_vM-N0wF1FTHUA46O9fX5DA_d_0bRYlb";
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const ADMIN_EMAIL = "kattaevamir7@gmail.com";
 
         let userVotes = {};
         let voteTallies = {};
+        let currentAuthUser = null;
         let moreCurrentIndex = 0;
         let activeVotingCategory = null;
         let activeAdminTab = "ALL";
         let isAdminAuthenticated = false;
 
-        /**
-         * Initialize tallies & load persisted state from localStorage
-         */
-        function initVotingState() {
-            try {
-                const savedUserVotes = JSON.parse(localStorage.getItem(USER_VOTES_KEY));
-                userVotes = (savedUserVotes && typeof savedUserVotes === "object") ? savedUserVotes : {};
-            } catch (e) {
-                userVotes = {};
-            }
+        function isPeakAdminUser(user) {
+            return Boolean(user && user.email === ADMIN_EMAIL && user.email_confirmed_at);
+        }
 
-            try {
-                const savedTallies = JSON.parse(localStorage.getItem(VOTE_TALLIES_KEY));
-                voteTallies = (savedTallies && typeof savedTallies === "object") ? savedTallies : {};
-            } catch (e) {
-                voteTallies = {};
-            }
-
-            Object.keys(NOMINEES_BY_CATEGORY).forEach((catTitle) => {
-                if (!voteTallies[catTitle] || typeof voteTallies[catTitle] !== "object") {
-                    voteTallies[catTitle] = {};
-                }
-                NOMINEES_BY_CATEGORY[catTitle].forEach((nominee) => {
-                    if (typeof voteTallies[catTitle][nominee.id] !== "number") {
-                        voteTallies[catTitle][nominee.id] = 0;
-                    }
-                });
+        async function signInWithGoogle() {
+            const { error } = await supabaseClient.auth.signInWithOAuth({
+                provider: "google",
+                options: { redirectTo: window.location.origin + window.location.pathname, queryParams: { prompt: "select_account" } }
             });
+            if (error) alert("Не удалось начать вход через Google: " + error.message);
+        }
 
-            persistVotingState();
+        async function signOutGoogle() {
+            const { error } = await supabaseClient.auth.signOut();
+            if (error) alert("Не удалось выйти: " + error.message);
+        }
+
+        function updateAuthControls() {
+            const status = document.getElementById("vote-auth-status");
+            const login = document.getElementById("google-signin-btn");
+            const logout = document.getElementById("google-signout-btn");
+            const adminError = document.getElementById("admin-login-error");
+            if (currentAuthUser) {
+                if (status) status.textContent = "Вход выполнен: " + (currentAuthUser.email || "Google");
+                if (login) login.classList.add("hidden");
+                if (logout) logout.classList.remove("hidden");
+                isAdminAuthenticated = isPeakAdminUser(currentAuthUser);
+                if (adminError) adminError.classList.toggle("hidden", isAdminAuthenticated);
+            } else {
+                if (status) status.textContent = "Для голосования войдите через Google";
+                if (login) login.classList.remove("hidden");
+                if (logout) logout.classList.add("hidden");
+                isAdminAuthenticated = false;
+            }
+        }
+
+        async function loadMyVotes() {
+            userVotes = {};
+            if (!currentAuthUser) { updateUserVoteCounter(); return; }
+            const { data, error } = await supabaseClient
+                .from("votes").select("category, nominee_id").eq("user_id", currentAuthUser.id);
+            if (error) {
+                console.error("Не удалось загрузить ваши голоса:", error);
+                alert("Не удалось загрузить ваши голоса. Обновите страницу.");
+                return;
+            }
+            (data || []).forEach(row => { userVotes[row.category] = row.nominee_id; });
+            updateUserVoteCounter();
+        }
+
+        async function loadAdminTallies() {
+            const { data, error } = await supabaseClient.rpc("get_peak_results");
+            if (error) throw error;
+            voteTallies = {};
+            Object.keys(NOMINEES_BY_CATEGORY).forEach(category => {
+                voteTallies[category] = {};
+                NOMINEES_BY_CATEGORY[category].forEach(n => { voteTallies[category][n.id] = 0; });
+            });
+            (data || []).forEach(row => {
+                if (!voteTallies[row.category]) voteTallies[row.category] = {};
+                voteTallies[row.category][row.nominee_id] = Number(row.vote_count) || 0;
+            });
+        }
+
+        async function initVotingState() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            currentAuthUser = session?.user || null;
+            updateAuthControls();
+            await loadMyVotes();
+            supabaseClient.auth.onAuthStateChange(async (_event, sessionNow) => {
+                currentAuthUser = sessionNow?.user || null;
+                updateAuthControls();
+                await loadMyVotes();
+                renderAllNominationSections();
+                if (!document.getElementById("admin-modal").classList.contains("hidden") && isAdminAuthenticated) {
+                    await renderAdminDashboard();
+                }
+            });
         }
 
         function persistVotingState() {
-            try {
-                localStorage.setItem(USER_VOTES_KEY, JSON.stringify(userVotes));
-                localStorage.setItem(VOTE_TALLIES_KEY, JSON.stringify(voteTallies));
-            } catch (e) {
-                console.error("Failed to save voting state:", e);
-            }
             updateUserVoteCounter();
         }
 
@@ -2126,9 +2171,6 @@
                     ${nominee.youtubeUrl
                         ? `<a href="${nominee.youtubeUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-red-400/40 bg-red-500/10 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-red-200 hover:bg-red-500/20 hover:border-red-300/70 transition-colors"><i class="fa-brands fa-youtube"></i> Слушать на YouTube</a>`
                         : ""}
-                    ${nominee.resourceUrl
-                        ? `<a href="${nominee.resourceUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/10 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-sky-200 hover:bg-sky-500/20 hover:border-sky-300/70 transition-colors"><i class="fa-brands fa-yandex"></i> Открыть на Яндекс Диске</a>`
-                        : ""}
 
                     <button type="button" onclick="castVote('${categoryTitle.replace(/'/g, "\\'")}', '${nominee.id}')" class="faceted-btn ${isSelected ? "is-selected" : ""} w-44 py-2.5 px-4 text-[11px] font-bold uppercase tracking-widest cursor-pointer">
                         ${isSelected ? "Отменить выбор" : "Выбрать"}
@@ -2144,21 +2186,11 @@
             return list.find((item) => item.id === nomineeId) || null;
         }
 
-        function cancelVoteInActiveCategory() {
-            if (!activeVotingCategory) {
-                return;
-            }
-            const previousChoiceId = userVotes[activeVotingCategory];
-            if (
-                previousChoiceId &&
-                voteTallies[activeVotingCategory] &&
-                typeof voteTallies[activeVotingCategory][previousChoiceId] === "number"
-            ) {
-                voteTallies[activeVotingCategory][previousChoiceId] = Math.max(
-                    0,
-                    voteTallies[activeVotingCategory][previousChoiceId] - 1
-                );
-            }
+        async function cancelVoteInActiveCategory() {
+            if (!activeVotingCategory) return;
+            if (!currentAuthUser) { await signInWithGoogle(); return; }
+            const { error } = await supabaseClient.rpc("cancel_peak_vote", { p_category: activeVotingCategory });
+            if (error) { alert("Не удалось отменить голос: " + error.message); return; }
             delete userVotes[activeVotingCategory];
             persistVotingState();
             renderNomineesInModal(activeVotingCategory);
@@ -2166,44 +2198,29 @@
             renderAllNominationSections();
         }
 
-        function castVote(categoryTitle, nomineeId) {
+        async function castVote(categoryTitle, nomineeId) {
             const nominee = getNomineeById(categoryTitle, nomineeId);
-            if (!nominee) {
+            if (!nominee) return;
+            if (!currentAuthUser) {
+                alert("Чтобы проголосовать, сначала войдите через Google.");
+                await signInWithGoogle();
                 return;
             }
-
             if (userVotes[categoryTitle] === nomineeId) {
-                cancelVoteInActiveCategory();
+                activeVotingCategory = categoryTitle;
+                await cancelVoteInActiveCategory();
                 return;
             }
-
-            if (!voteTallies[categoryTitle]) {
-                voteTallies[categoryTitle] = {};
-            }
-            if (typeof voteTallies[categoryTitle][nomineeId] !== "number") {
-                voteTallies[categoryTitle][nomineeId] = 0;
-            }
-
-            const previousChoiceId = userVotes[categoryTitle];
-
-            if (previousChoiceId && previousChoiceId !== nomineeId) {
-                if (
-                    typeof voteTallies[categoryTitle][previousChoiceId] === "number" &&
-                    voteTallies[categoryTitle][previousChoiceId] > 0
-                ) {
-                    voteTallies[categoryTitle][previousChoiceId] -= 1;
-                }
-                voteTallies[categoryTitle][nomineeId] += 1;
-            } else if (!previousChoiceId) {
-                voteTallies[categoryTitle][nomineeId] += 1;
-            }
-
+            const { error } = await supabaseClient.rpc("cast_peak_vote", {
+                p_category: categoryTitle,
+                p_nominee_id: nomineeId
+            });
+            if (error) { alert("Не удалось сохранить голос: " + error.message); return; }
             userVotes[categoryTitle] = nomineeId;
             persistVotingState();
             renderNomineesInModal(categoryTitle);
             updateVoteModalHeaderState(categoryTitle);
             renderAllNominationSections();
-
             const banner = document.getElementById("vote-feedback-banner");
             const feedbackText = document.getElementById("vote-feedback-text");
             if (banner && feedbackText) {
@@ -2230,28 +2247,26 @@
          * HIDDEN ADMIN PANEL (KEY: F8 | PASSWORD: 7492640)
          * =========================================================================
          */
-        function openAdminModal() {
+        async function openAdminModal() {
             const modal = document.getElementById("admin-modal");
             const loginBox = document.getElementById("admin-login-box");
             const dashBox = document.getElementById("admin-dashboard-box");
-            const errEl = document.getElementById("admin-login-error");
-            const passInput = document.getElementById("admin-password-input");
-
-            errEl.classList.add("hidden");
             showAnimatedMenu(modal);
             document.body.style.overflow = "hidden";
-
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            currentAuthUser = session?.user || null;
+            isAdminAuthenticated = isPeakAdminUser(currentAuthUser);
             if (isAdminAuthenticated) {
                 loginBox.classList.add("hidden");
                 dashBox.classList.remove("hidden");
                 dashBox.classList.add("flex");
-                renderAdminDashboard();
+                await renderAdminDashboard();
             } else {
                 dashBox.classList.add("hidden");
                 dashBox.classList.remove("flex");
                 loginBox.classList.remove("hidden");
-                passInput.value = "";
-                setTimeout(() => passInput.focus(), 50);
+                const err = document.getElementById("admin-login-error");
+                if (err) err.classList.toggle("hidden", !currentAuthUser);
             }
         }
 
@@ -2276,22 +2291,21 @@
             }
         }
 
-        function confirmResetAllVotes() {
+        async function confirmResetAllVotes() {
+            if (!isAdminAuthenticated) { alert("Нет доступа."); return; }
+            if (!confirm("Точно сбросить все голоса всех участников? Это действие нельзя отменить.")) return;
+            const { error } = await supabaseClient.rpc("reset_peak_votes");
+            if (error) { alert("Не удалось сбросить голоса: " + error.message); return; }
             userVotes = {};
-            voteTallies = {};
-            Object.keys(NOMINEES_BY_CATEGORY).forEach((catTitle) => {
-                voteTallies[catTitle] = {};
-                NOMINEES_BY_CATEGORY[catTitle].forEach((nominee) => {
-                    voteTallies[catTitle][nominee.id] = 0;
-                });
-            });
-            persistVotingState();
+            await renderAdminDashboard();
             renderAllNominationSections();
-            renderAdminDashboard();
             cancelResetAllVotes();
+            alert("Все голоса сброшены.");
         }
 
-        function renderAdminDashboard() {
+        async function renderAdminDashboard() {
+            if (!isAdminAuthenticated) return;
+            try { await loadAdminTallies(); } catch (e) { console.error(e); alert("Не удалось загрузить результаты: " + e.message); return; }
             const tabsContainer = document.getElementById("admin-category-tabs");
             const contentContainer = document.getElementById("admin-results-content");
             if (!tabsContainer || !contentContainer) return;
@@ -2446,9 +2460,9 @@
          * INITIALIZATION & GLOBAL EVENT LISTENERS
          * =========================================================================
          */
-        window.addEventListener("DOMContentLoaded", () => {
+        window.addEventListener("DOMContentLoaded", async () => {
             loadCustomNomineePhotos();
-            initVotingState();
+            await initVotingState();
             renderAllNominationSections();
             initGoldParticles();
 
@@ -2484,26 +2498,6 @@
                 renderMoreNominations();
             });
 
-            const loginForm = document.getElementById("admin-login-form");
-            if (loginForm) {
-                loginForm.addEventListener("submit", (e) => {
-                    e.preventDefault();
-                    const input = document.getElementById("admin-password-input");
-                    const errEl = document.getElementById("admin-login-error");
-                    if (input.value.trim() === "7492640") {
-                        isAdminAuthenticated = true;
-                        errEl.classList.add("hidden");
-                        document.getElementById("admin-login-box").classList.add("hidden");
-                        const dashBox = document.getElementById("admin-dashboard-box");
-                        dashBox.classList.remove("hidden");
-                        dashBox.classList.add("flex");
-                        renderAdminDashboard();
-                    } else {
-                        errEl.classList.remove("hidden");
-                        input.focus();
-                    }
-                });
-            }
 
             document.getElementById("vote-modal").addEventListener("click", (e) => {
                 if (e.target.id === "vote-modal") closeVoteModal();
