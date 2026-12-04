@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEAK AWARDS 2026 — Голосование сообщества</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#060709',
+                        charcoal: '#0E1015',
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#D4AF37',
+                            dark: '#996515',
+                            glow: 'rgba(212, 175, 55, 0.35)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #060709;
+            color: #F3F4F6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #161822 0%, #060709 55%, #040507 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #996515, #D4AF37);
+            border-radius: 9999px;
+        }
+
+        /* Metallic Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FFF3B0 0%, #D4AF37 45%, #AA771C 75%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Royal Card Styling */
+        .royal-card {
+            background: linear-gradient(160deg, rgba(20, 22, 29, 0.94) 0%, rgba(10, 11, 15, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 243, 176, 0.14);
+            backdrop-filter: blur(16px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .royal-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 243, 176, 0.3);
+        }
+
+        .royal-card.voted-card {
+            border-color: rgba(212, 175, 55, 0.8);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 26px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #996515 100%);
+            color: #090A0D;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 6px 28px rgba(212, 175, 55, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .btn-gold-outline {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #F3E5AB;
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold-outline:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #D4AF37;
+        }
+
+        /* Glass Panel */
+        .glass-panel {
+            background: rgba(13, 15, 20, 0.84);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Gold Particles Canvas */
+        #gold-particles {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Faceted 3D Gold & Obsidian Statuette Styling */
+        .statuette-pedestal {
+            position: relative;
+            width: 112px;
+            height: 132px;
+            margin: 0 auto 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 700px;
+            transform-style: preserve-3d;
+        }
+
+        .statuette-pedestal::after {
+            content: "";
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 78px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.48) 0%, rgba(212, 175, 55, 0) 74%);
+            pointer-events: none;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .royal-card:hover .statuette-pedestal::after {
+            transform: translateX(-50%) scale(1.22);
+            opacity: 0.95;
+        }
+
+        .statuette-3d-wrap {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 14px rgba(212, 175, 55, 0.24));
+        }
+
+        .royal-card:hover .statuette-3d-wrap {
+            transform: translateY(-6px) scale(1.06);
+            filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 24px rgba(243, 229, 171, 0.48));
+        }
+
+        .statuette-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        /* 3D Carousel Stage for "Больше номинаций" */
+        .carousel-3d-stage {
+            perspective: 1400px;
+            transform-style: preserve-3d;
+            position: relative;
+            min-height: 410px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: pan-y;
+            user-select: none;
+        }
+
+        .carousel-3d-floor {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%) rotateX(74deg);
+            width: min(560px, 88vw);
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.05) 45%, rgba(6, 7, 9, 0) 75%);
+            border: 1px solid rgba(212, 175, 55, 0.16);
+            pointer-events: none;
+        }
+
+        .carousel-3d-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, filter 0.6s ease;
+            will-change: transform, opacity;
+        }
+
+        .carousel-3d-item.is-center {
+            width: min(390px, 84vw);
+            z-index: 30;
+            opacity: 1;
+            filter: brightness(1);
+        }
+
+        .carousel-3d-item.is-side {
+            width: min(295px, 68vw);
+            z-index: 15;
+            opacity: 0.68;
+            filter: brightness(0.76);
+            cursor: pointer;
+        }
+
+        .carousel-3d-item.is-side:hover {
+            opacity: 0.94;
+            filter: brightness(0.95);
+        }
+
+        .carousel-3d-item.is-hidden-back {
+            width: min(270px, 62vw);
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* SLAY-Style Voting Modal & Faceted Buttons */
+        .slay-modal-shell {
+            background: linear-gradient(180deg, #0D0F14 0%, #07080B 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 60px rgba(212, 175, 55, 0.14);
+        }
+
+        .slay-modal-header {
+            background: radial-gradient(circle at 88% 50%, rgba(212, 175, 55, 0.16) 0%, rgba(15, 17, 23, 0.96) 58%, rgba(9, 10, 14, 0.99) 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+        }
+
+        .faceted-btn {
+            position: relative;
+            clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+            background: linear-gradient(135deg, #272219 0%, #151419 50%, #241D13 100%);
+            color: #A89F8B;
+            border: none;
+            transition: all 0.25s ease;
+        }
+
+        .faceted-btn::before {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            clip-path: polygon(11px 0%, calc(100% - 11px) 0%, 100% 50%, calc(100% - 11px) 100%, 11px 100%, 0% 50%);
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(12, 13, 18, 0.95) 100%);
+            z-index: -1;
+        }
+
+        .faceted-btn:hover {
+            color: #FFF3B0;
+            background: linear-gradient(135deg, #D4AF37 0%, #996515 100%);
+            transform: translateY(-1px);
+        }
+
+        .faceted-btn.is-selected {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #996515 100%);
+            color: #090A0D;
+        }
+
+        .faceted-btn.is-selected::before {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #AA771C 100%);
+        }
+
+        .faceted-cancel-btn {
+            position: relative;
+            clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+            background: linear-gradient(135deg, #4B4E58 0%, #272930 50%, #444750 100%);
+            color: #F3F4F6;
+            transition: all 0.25s ease;
+        }
+
+        .faceted-cancel-btn:hover {
+            background: linear-gradient(135deg, #D4AF37 0%, #996515 100%);
+            color: #090A0D;
+        }
+
+        /* Direct Untouched Nominee Portrait Frame */
+        .nominee-bust-frame {
+            position: relative;
+            width: 210px;
+            height: 235px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .nominee-direct-portrait {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nominee-bust-card:hover .nominee-direct-portrait {
+            transform: scale(1.04);
+        }
+
+        .nominee-cover-frame {
+            position: relative;
+            width: 184px;
+            height: 184px;
+            margin: 12px auto 14px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(212, 175, 55, 0.16);
+        }
+
+        .nominee-cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nominee-bust-card:hover .nominee-cover-frame {
+            border-color: rgba(243, 229, 171, 0.7);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.92), 0 0 28px rgba(212, 175, 55, 0.34);
+        }
+
+        .nominee-bust-card:hover .nominee-cover-img {
+            transform: scale(1.05);
+        }
+
+        .nominee-textonly-frame {
+            position: relative;
+            width: 196px;
+            height: 224px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.12), rgba(10, 11, 14, 0.92) 72%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+        }
+
+        .nominee-bust-card:hover .nominee-bust-frame {
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.32));
+        }
+
+        .nominee-bust-card.is-picked .nominee-bust-frame {
+            filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 24px rgba(243, 229, 171, 0.5));
+        }
+
+        @media (max-width: 768px) {
+            .carousel-3d-stage {
+                min-height: 365px;
+            }
+            .carousel-3d-item.is-side {
+                opacity: 0.35;
+            }
+        }
+    
+        /* Full-screen voting view: pure black to merge with nominee portrait backgrounds */
+        #vote-modal {
+            padding: 2.5vh 2vw !important;
+            background: rgba(0, 0, 0, 0.82) !important;
+            backdrop-filter: blur(5px) !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        #vote-modal > .slay-modal-shell {
+            width: 96vw !important;
+            height: 94vh !important;
+            height: 94dvh !important;
+            max-width: 1760px !important;
+            max-height: 1100px !important;
+            min-height: 0;
+            border: 1px solid rgba(212, 175, 55, 0.68) !important;
+            border-radius: 14px !important;
+            background: #000 !important;
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.20), 0 0 70px rgba(212, 175, 55, 0.10), 0 24px 90px rgba(0,0,0,.85) !important;
+        }
+        #vote-modal .slay-modal-header {
+            flex-shrink: 0;
+            background: #000 !important;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+        }
+        #vote-modal > .slay-modal-shell > .overflow-y-auto {
+            flex: 1 1 auto;
+            min-height: 0;
+            background: #000 !important;
+        }
+        #vote-nominees-list,
+        #vote-nominees-list .nominee-bust-card,
+        #vote-nominees-list .nominee-bust-frame,
+        #vote-nominees-list .nominee-textonly-frame {
+            background-color: #000 !important;
+        }
+        #vote-nominees-list .nominee-textonly-frame {
+            background: #000 !important;
+        }
+        #vote-modal-feedback-banner {
+            background: #000 !important;
+        }
+        @media (max-width: 640px) {
+            #vote-modal .slay-modal-header {
+                padding: 1.25rem 1rem;
+            }
+            #vote-modal > .slay-modal-shell > .overflow-y-auto {
+                padding: 1.25rem 1rem;
+            }
+            #vote-nominees-list {
+                row-gap: 2rem;
+            }
+        }
+
+    
+        /* Larger nominee portraits with tighter spacing in the voting grid */
+        #vote-nominees-list {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+            column-gap: 0.75rem !important;
+            row-gap: 1.1rem !important;
+            justify-items: center;
+            align-items: start;
+        }
+        #vote-nominees-list .nominee-bust-card {
+            max-width: 320px !important;
+            width: 100% !important;
+        }
+        #vote-nominees-list .nominee-bust-frame {
+            width: min(290px, 100%) !important;
+            height: 325px !important;
+            margin: 0 auto !important;
+        }
+        #vote-nominees-list .nominee-direct-portrait {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+            object-position: center bottom !important;
+        }
+        #vote-nominees-list .nominee-textonly-frame {
+            width: min(290px, 100%) !important;
+            height: 325px !important;
+        }
+        @media (min-width: 1100px) {
+            #vote-nominees-list {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (min-width: 700px) and (max-width: 1099px) {
+            #vote-nominees-list {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 699px) {
+            #vote-nominees-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                column-gap: 0.4rem !important;
+                row-gap: 0.85rem !important;
+            }
+            #vote-nominees-list .nominee-bust-frame,
+            #vote-nominees-list .nominee-textonly-frame {
+                width: min(44vw, 230px) !important;
+                height: min(52vw, 270px) !important;
+            }
+            #vote-nominees-list .nominee-bust-card {
+                max-width: 100% !important;
+            }
+        }
+        @media (max-width: 390px) {
+            #vote-nominees-list {
+                grid-template-columns: 1fr !important;
+            }
+            #vote-nominees-list .nominee-bust-frame,
+            #vote-nominees-list .nominee-textonly-frame {
+                width: min(76vw, 290px) !important;
+                height: min(88vw, 325px) !important;
+            }
+        }
+
+
+        /* Warm gold hover/selected highlight for nominee portraits */
+        #vote-nominees-list .nominee-bust-card {
+            border-radius: 18px;
+            padding: 10px 8px 12px;
+            transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+        }
+        #vote-nominees-list .nominee-bust-card:hover,
+        #vote-nominees-list .nominee-bust-card.is-picked {
+            background: radial-gradient(ellipse at 50% 48%, rgba(212,175,55,.13), rgba(212,175,55,.035) 58%, transparent 78%);
+            box-shadow: 0 0 18px rgba(212,175,55,.22), inset 0 0 0 1px rgba(212,175,55,.24);
+        }
+        #vote-nominees-list .nominee-bust-card:hover { transform: translateY(-3px); }
+        #vote-nominees-list .nominee-bust-card.is-picked {
+            box-shadow: 0 0 24px rgba(212,175,55,.30), inset 0 0 0 1px rgba(243,229,171,.38);
+        }
+        .main-nomination-card .statuette-pedestal { width: 132px; height: 154px; }
+        .main-primary-nomination {
+            min-height: 560px;
+            padding: 2.25rem !important;
+            box-shadow: 0 24px 64px rgba(0,0,0,.82), 0 0 36px rgba(212,175,55,.18), inset 0 1px 0 rgba(255,243,176,.22);
+        }
+        .main-primary-nomination .statuette-pedestal { width: 160px; height: 188px; margin-bottom: 1.15rem; }
+        .main-primary-nomination .nomination-description { font-size: 1rem; line-height: 1.8; }
+        .nomination-description { font-size: .95rem; line-height: 1.75; color: #c9c4b8; }
+        .more-nomination-description { font-size: .95rem; line-height: 1.75; color: #c9c4b8; margin: 0 auto 1rem; max-width: 34rem; }
+        @media (max-width: 640px) {
+            #vote-modal { padding: 1vh 1vw !important; }
+            #vote-modal > .slay-modal-shell { width: 98vw !important; height: 98vh !important; height: 98dvh !important; border-radius: 10px !important; }
+            .main-primary-nomination { min-height: 0; padding: 1.5rem !important; }
+            .main-primary-nomination .statuette-pedestal { width: 132px; height: 154px; }
+        }
+
+    
+        /* Soft menu appearance and dissolve-on-close transitions */
+        @keyframes menuFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes menuFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @keyframes menuContentIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        @keyframes menuContentOut {
+            from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            to { opacity: 0; transform: translateY(7px) scale(0.99); filter: blur(2px); }
+        }
+        .ui-menu-opening { animation: menuFadeIn 300ms ease-out both; }
+        .ui-menu-opening > * { animation: menuContentIn 360ms cubic-bezier(.2,.7,.2,1) both; }
+        .ui-menu-closing { animation: menuFadeOut 260ms ease-in both; pointer-events: none; }
+        .ui-menu-closing > * { animation: menuContentOut 240ms ease-in both; }
+        @media (prefers-reduced-motion: reduce) {
+            .ui-menu-opening, .ui-menu-opening > *, .ui-menu-closing, .ui-menu-closing > * {
+                animation-duration: 1ms !important;
+            }
+        }
+
+        .countdown-panel {
+            background: radial-gradient(ellipse at top, rgba(212,175,55,.12), rgba(13,15,20,.94) 68%);
+            border: 1px solid rgba(212,175,55,.3);
+            box-shadow: 0 18px 55px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.035);
+        }
+        .countdown-unit {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-width: 0; padding: 13px 5px; border-radius: 16px;
+            background: rgba(255,255,255,.035); border: 1px solid rgba(212,175,55,.18);
+        }
+        .countdown-value {
+            color: #f3e5ab; font-family: 'Cinzel', serif; font-size: clamp(1.55rem, 5vw, 2.7rem);
+            line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 18px rgba(212,175,55,.18);
+        }
+        .countdown-label { margin-top: 7px; color: #9ca3af; font-size: 10px; text-transform: uppercase; letter-spacing: .13em; }
+
+</style>
+</head>
+<body class="relative text-gray-100 selection:bg-gold selection:text-black">
+
+    <!-- Subtle Floating Gold Dust Particles -->
+    <canvas id="gold-particles"></canvas>
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Emblem -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian shadow-lg shadow-gold/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-crown text-base sm:text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cinzel font-extrabold text-base sm:text-xl tracking-wider text-gold-gradient leading-none">
+                        PEAK AWARDS
+                    </span>
+                    <span class="text-[10px] sm:text-xs tracking-[0.25em] text-gray-400 uppercase mt-0.5">
+                        2026 Edition
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-widest text-gray-300">
+                <a href="#nominations" class="hover:text-gold transition-colors py-2">Номинации</a>
+                <a href="#more-nominations" class="hover:text-gold transition-colors py-2">Больше номинаций</a>
+                <a href="#hall-of-fame" class="hover:text-gold transition-colors py-2">Зал Славы</a>
+                <a href="#rules" class="hover:text-gold transition-colors py-2">Правила</a>
+            </nav>
+
+            <!-- Vote Progress & Quick Action -->
+            <div class="flex items-center gap-3">
+                <div id="vote-counter-badge" class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-xs font-medium text-gold-light">
+                    <i class="fa-solid fa-check-to-slot text-gold"></i>
+                    <span>Голосов: <strong id="user-vote-count" class="text-white">0</strong> / 10</span>
+                </div>
+                <a href="#nominations" class="btn-gold px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs uppercase tracking-wider">
+                    Голосовать
+                </a>
+                <button id="mobile-menu-btn" aria-label="Открыть меню" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-gold/20 text-gold">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-nav" class="hidden md:hidden px-4 pt-2 pb-4 border-t border-gold/15 bg-obsidian/95 space-y-2 text-xs font-semibold uppercase tracking-widest">
+            <a href="#nominations" onclick="closeMobileNav()" class="block py-2.5 px-3 rounded-lg hover:bg-gold/10 text-gray-200">Номинации</a>
+            <a href="#more-nominations" onclick="closeMobileNav()" class="block py-2.5 px-3 rounded-lg hover:bg-gold/10 text-gray-200">Больше номинаций</a>
+            <a href="#hall-of-fame" onclick="closeMobileNav()" class="block py-2.5 px-3 rounded-lg hover:bg-gold/10 text-gray-200">Зал Славы</a>
+            <a href="#rules" onclick="closeMobileNav()" class="block py-2.5 px-3 rounded-lg hover:bg-gold/10 text-gray-200">Правила</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="top" class="relative z-10">
+
+        <!-- HERO SECTION -->
+        <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold-light text-xs font-semibold uppercase tracking-[0.2em] mb-6">
+                <i class="fa-solid fa-sparkles text-gold"></i>
+                <span>Ежегодная премия сообщества</span>
+            </div>
+
+            <h1 class="font-cinzel font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-gold-gradient drop-shadow-sm mb-6">
+                PEAK AWARDS 2026
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-gray-300 text-base sm:text-lg leading-relaxed mb-10 font-light">
+                Главная церемония года, где именно ты решаешь, кто войдёт в историю сервера.
+                Отдай свой голос в <span class="text-gold-light font-medium">10 номинациях</span> и определи легенд 2026 года.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#nominations" class="btn-gold px-8 py-4 rounded-2xl text-sm uppercase tracking-widest inline-flex items-center gap-2.5">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Перейти к номинациям</span>
+                </a>
+                <a href="#hall-of-fame" class="btn-gold-outline px-7 py-4 rounded-2xl text-sm uppercase tracking-widest inline-flex items-center gap-2">
+                    <i class="fa-solid fa-scroll"></i>
+                    <span>Зал Славы 2025</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 1: MAIN 5 NOMINATIONS (2 + 3 LAYOUT) -->
+        <section id="nominations" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Основные категории</span>
+                <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-white mt-2">Главные номинации</h2>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <!-- Row 1: Top 2 Main Nominations -->
+            <div id="main-nominations-top" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto mb-6 lg:mb-8"></div>
+
+            <!-- Row 2: Next 3 Main Nominations -->
+            <div id="main-nominations-bottom" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"></div>
+        </section>
+
+        <!-- SECTION 2: MORE NOMINATIONS (3D PERSPECTIVE CAROUSEL) -->
+        <section id="more-nominations" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Специальные категории</span>
+                <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-white mt-2">Больше номинаций</h2>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <!-- 3D Perspective Carousel Container -->
+            <div class="relative max-w-5xl mx-auto">
+                <div id="more-carousel-stage" class="carousel-3d-stage py-4">
+                    <div class="carousel-3d-floor"></div>
+                    <div id="more-carousel-track" class="relative w-full h-full"></div>
+                </div>
+
+                <!-- Carousel Controls & Pagination Dots -->
+                <div class="flex items-center justify-center gap-5 mt-8">
+                    <button id="more-prev-btn" aria-label="Предыдущая номинация" class="w-12 h-12 rounded-2xl btn-gold-outline flex items-center justify-center text-base cursor-pointer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div id="more-dots" class="flex items-center gap-2.5"></div>
+
+                    <button id="more-next-btn" aria-label="Следующая номинация" class="w-12 h-12 rounded-2xl btn-gold-outline flex items-center justify-center text-base cursor-pointer">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+                <p id="more-counter-label" class="text-center text-xs text-gray-500 mt-3 tracking-widest uppercase">
+                    01 / 05
+                </p>
+            </div>
+        </section>
+
+        <!-- AWARDS COUNTDOWN -->
+        <section id="awards-countdown" class="px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="countdown-panel max-w-4xl mx-auto rounded-3xl px-5 py-8 sm:px-10 sm:py-10 text-center">
+                <span class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Обратный отсчёт</span>
+                <h2 class="font-cinzel font-bold text-2xl sm:text-3xl text-white mt-3">До PEAK AWARDS 2026</h2>
+                <p class="text-sm text-gray-400 mt-2">Церемония состоится 13 декабря 2026 года</p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-5 max-w-2xl mx-auto mt-7" aria-live="off">
+                    <div class="countdown-unit"><span id="countdown-days" class="countdown-value">---</span><span class="countdown-label">Дней</span></div>
+                    <div class="countdown-unit"><span id="countdown-hours" class="countdown-value">--</span><span class="countdown-label">Часов</span></div>
+                    <div class="countdown-unit"><span id="countdown-minutes" class="countdown-value">--</span><span class="countdown-label">Минут</span></div>
+                    <div class="countdown-unit"><span id="countdown-seconds" class="countdown-value">--</span><span class="countdown-label">Секунд</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: HALL OF FAME (ЗАЛ СЛАВЫ) -->
+        <section id="hall-of-fame" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 border border-gold/25">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Архив легенд</span>
+                        <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-white mt-2">Зал Славы</h2>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-md">
+                        Триумфаторы прошлой премии <span class="text-gold-light">PEAK AWARDS</span>, навсегда вписавшие свои имена в золотую летопись сервера.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-face-grin-stars text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Фрик года</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">Crimson</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-gamepad text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Режим года</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">Криминалити</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-face-laugh text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Мем года</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">Ах, ах, ах, новый вандал</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-khanda text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Лучший дота игрок</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">molypsis</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-bolt text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Самый активный игрок</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">probel</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-crosshairs text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Лучший вало игрок</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">molypsis</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-droplet text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Плакса года</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">probel</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-cube text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Топ роблоксер года</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">germuha86</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-colors relative group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold">
+                                <i class="fa-solid fa-gem text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs text-gold uppercase tracking-wider font-semibold">Топ донатер года</h4>
+                                <h3 class="font-cinzel font-bold text-xl text-white group-hover:text-gold-light transition-colors break-words">Porozik</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RULES SECTION -->
+        <section id="rules" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Регламент премии</span>
+                <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-white mt-2">Правила голосования</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="royal-card p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold font-cinzel font-bold mb-4">1</div>
+                    <h3 class="font-cinzel font-bold text-lg text-white mb-2">Один голос в номинации</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        В каждой из 10 категорий ты можешь выбрать одного фаворита. Если передумал — выбор можно изменить или отменить в любой момент.
+                    </p>
+                </div>
+
+                <div class="royal-card p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold font-cinzel font-bold mb-4">2</div>
+                    <h3 class="font-cinzel font-bold text-lg text-white mb-2">Честная конкуренция</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Все голоса фиксируются в единой системе подсчёта премии. Итоги подводятся после закрытия голосования на торжественном стриме.
+                    </p>
+                </div>
+
+                <div class="royal-card p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold font-cinzel font-bold mb-4">3</div>
+                    <h3 class="font-cinzel font-bold text-lg text-white mb-2">Уважение к участникам</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Премия создана для фана и ярких воспоминаний года. Поддерживай друзей, делись эмоциями и наслаждайся шоу!
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-gold/20 bg-obsidian/90 py-8 px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-crown text-gold"></i>
+                <span class="font-cinzel font-bold text-gray-300 tracking-wider">PEAK AWARDS 2026</span>
+                <span>• Все права защищены</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span>Нажми <kbd class="px-2 py-0.5 rounded bg-white/10 text-gray-300 font-mono">F8</kbd> для входа в панель организатора</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VOTING MODAL (SLAY STYLE) -->
+    <div id="vote-modal" class="fixed inset-0 z-50 hidden items-stretch justify-stretch p-0 bg-black">
+        <div class="slay-modal-shell w-full h-full max-w-none max-h-none rounded-none overflow-hidden flex flex-col">
+            <!-- Modal Header -->
+            <div class="slay-modal-header px-6 sm:px-10 py-6 sm:py-7 flex items-center justify-between gap-6 relative">
+                <button onclick="closeVoteModal()" aria-label="Закрыть окно" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-white/5 hover:bg-gold/20 border border-gold/30 text-gold-light flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="space-y-2.5 max-w-2xl">
+                    <span id="vote-modal-badge" class="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold bg-gold/10 px-3 py-1 rounded-full border border-gold/25">
+                        <i class="fa-solid fa-crown"></i> Номинация
+                    </span>
+                    <h3 id="vote-modal-title" class="font-cinzel font-extrabold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-wide text-gold-gradient leading-tight">
+                        Выбери победителя
+                    </h3>
+                    <p id="vote-modal-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        Описание категории
+                    </p>
+                </div>
+
+                <!-- Right Faceted Golden Trophy Emblem -->
+                <div id="vote-modal-icon" class="hidden sm:flex items-center justify-center flex-shrink-0 pr-2"></div>
+            </div>
+
+            <!-- Nominees 4-Column Portrait Showcase Grid (SLAY style) -->
+            <div class="overflow-y-auto px-5 sm:px-10 py-7 sm:py-9 flex-grow bg-[#07080B]/95">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 justify-items-center" id="vote-nominees-list"></div>
+            </div>
+
+            <!-- Status / Feedback Banner inside Modal -->
+            <div id="vote-feedback-banner" class="px-6 py-3 bg-gold/10 border-t border-gold/30 text-gold-light text-xs hidden items-center justify-between">
+                <span id="vote-feedback-text">Ваш голос успешно учтён!</span>
+                <button onclick="closeVoteModal()" class="btn-gold px-4 py-1.5 rounded-lg text-xs uppercase tracking-wider cursor-pointer">Готово</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIDDEN ADMIN MODAL (TRIGGERED VIA F8) -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <!-- Password Gate -->
+        <div id="admin-login-box" class="royal-card rounded-3xl max-w-md w-full p-7 border border-gold/40">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-cinzel font-bold text-lg text-white">Доступ организатора</h3>
+                        <p class="text-xs text-gray-400">Введите секретный код премии</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" aria-label="Закрыть" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label for="admin-password-input" class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Пароль</label>
+                    <input
+                        id="admin-password-input"
+                        type="password"
+                        autocomplete="off"
+                        placeholder="Введите код доступа..."
+                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/30 text-white placeholder-gray-600 focus:outline-none focus:border-gold text-sm tracking-widest"
+                    />
+                    <p id="admin-login-error" class="text-xs text-red-400 mt-2 hidden">Неверный пароль. Попробуйте снова.</p>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl text-xs text-gray-400 hover:text-white cursor-pointer">Отмена</button>
+                    <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">Войти</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Admin Results Dashboard -->
+        <div id="admin-dashboard-box" class="royal-card rounded-3xl max-w-5xl w-full p-6 sm:p-8 border border-gold/45 hidden flex-col max-h-[90vh]">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-gold/25">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian">
+                        <i class="fa-solid fa-chart-column text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold font-semibold">Live Analytics</span>
+                        <h3 class="font-cinzel font-bold text-xl sm:text-2xl text-white">Результаты голосования PEAK AWARDS 2026</h3>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="admin-photo-toggle-btn" onclick="openPhotoUploaderPanel()" class="px-4 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold-light text-xs font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Портреты номинантов</span>
+                    </button>
+                    <button id="admin-reset-btn" onclick="requestResetAllVotes()" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Сбросить голоса</span>
+                    </button>
+                    <button onclick="closeAdminModal()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-gold/20 border border-gold/25 text-gold-light flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Real Nominee Photo Loader Drawer inside Admin -->
+            <div id="admin-photo-uploader" class="hidden mb-4 p-4 rounded-2xl bg-black/60 border border-gold/35 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h4 class="font-cinzel font-bold text-sm text-gold-light">Портреты номинантов (готовые файлы)</h4>
+                        <p class="text-[11px] text-gray-400">Отображаются напрямую без изменения лиц и без наложения фильтров.</p>
+                    </div>
+                    <button onclick="closePhotoUploaderPanel()" class="text-xs text-gray-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/5 cursor-pointer">Скрыть</button>
+                </div>
+                <div id="admin-photo-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+            </div>
+
+            <div id="admin-confirm-reset-bar" class="hidden mb-4 p-3.5 rounded-2xl bg-red-950/50 border border-red-500/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                <span class="text-red-200 font-medium">Вы уверены, что хотите обнулить все результаты голосования?</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="cancelResetAllVotes()" class="px-3.5 py-1.5 rounded-lg bg-white/10 text-gray-200 hover:bg-white/20 cursor-pointer">Отмена</button>
+                    <button onclick="confirmResetAllVotes()" class="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold cursor-pointer">Да, сбросить всё</button>
+                </div>
+            </div>
+
+            <!-- Category Tabs inside Admin -->
+            <div class="flex items-center gap-2 overflow-x-auto py-4 border-b border-gold/15" id="admin-category-tabs"></div>
+
+            <!-- Results List -->
+            <div class="overflow-y-auto pr-1 py-4 space-y-4 flex-grow" id="admin-results-content"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * 3D FACETED GOLD & OBSIDIAN TROPHY STATUETTE GENERATOR
+         * =========================================================================
+         */
+        let statuetteUidCounter = 0;
+
+        function buildFacetedStatuetteSVG(type = "freak", sizeClass = "statuette-svg") {
+            statuetteUidCounter += 1;
+            const u = `st_${type}_${statuetteUidCounter}`;
+
+            const defs = `
+                <defs>
+                    <linearGradient id="${u}_goldBright" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFF7CC"/>
+                        <stop offset="45%" stop-color="#E6C252"/>
+                        <stop offset="100%" stop-color="#A6761E"/>
+                    </linearGradient>
+                    <linearGradient id="${u}_goldMid" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#D4AF37"/>
+                        <stop offset="100%" stop-color="#7D5410"/>
+                    </linearGradient>
+                    <linearGradient id="${u}_goldDark" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#8C6214"/>
+                        <stop offset="100%" stop-color="#3A2606"/>
+                    </linearGradient>
+                    <linearGradient id="${u}_obsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2A2E3A"/>
+                        <stop offset="50%" stop-color="#111319"/>
+                        <stop offset="100%" stop-color="#050608"/>
+                    </linearGradient>
+                    <linearGradient id="${u}_obsidianEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#F3E5AB" stop-opacity="0.7"/>
+                        <stop offset="100%" stop-color="#996515" stop-opacity="0.35"/>
+                    </linearGradient>
+                </defs>
+            `;
+
+            const pedestal = `
+                <polygon points="34,116 60,111 86,116 80,124 40,124" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="0.9"/>
+                <polygon points="40,124 60,120 80,124 75,129 45,129" fill="url(#${u}_goldDark)"/>
+                <polygon points="45,112 60,108 75,112 60,116" fill="url(#${u}_goldBright)"/>
+            `;
+
+            const sculptures = {
+                freak: `
+                    <polygon points="60,14 48,32 60,40" fill="url(#${u}_goldBright)"/>
+                    <polygon points="60,14 72,32 60,40" fill="url(#${u}_goldMid)"/>
+                    <polygon points="34,26 46,35 38,52" fill="url(#${u}_goldBright)"/>
+                    <polygon points="86,26 74,35 82,52" fill="url(#${u}_goldDark)"/>
+                    <polygon points="42,46 60,36 78,46 74,76 60,88 46,76" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1"/>
+                    <polygon points="42,46 60,54 46,76" fill="url(#${u}_goldMid)"/>
+                    <polygon points="78,46 60,54 74,76" fill="url(#${u}_goldDark)"/>
+                    <polygon points="48,56 57,59 50,65" fill="url(#${u}_goldBright)"/>
+                    <polygon points="72,56 63,59 70,65" fill="url(#${u}_goldBright)"/>
+                    <polygon points="50,74 60,70 70,74 60,82" fill="url(#${u}_goldBright)"/>
+                    <polygon points="48,88 60,84 72,88 66,110 54,110" fill="url(#${u}_goldMid)"/>
+                    <polygon points="60,84 72,88 66,110 60,110" fill="url(#${u}_goldDark)"/>
+                `,
+                meme: `
+                    <polygon points="46,16 60,24 52,32" fill="url(#${u}_goldBright)"/>
+                    <polygon points="74,16 60,24 68,32" fill="url(#${u}_goldMid)"/>
+                    <polygon points="60,12 55,22 65,22" fill="url(#${u}_goldBright)"/>
+                    <polygon points="36,34 60,28 84,34 80,68 60,86 40,68" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1"/>
+                    <polygon points="36,34 60,28 60,56 40,68" fill="url(#${u}_goldMid)"/>
+                    <polygon points="84,34 60,28 60,56 80,68" fill="url(#${u}_goldDark)"/>
+                    <polygon points="45,48 55,44 52,54" fill="url(#${u}_obsidian)"/>
+                    <polygon points="75,48 65,44 68,54" fill="url(#${u}_obsidian)"/>
+                    <polygon points="46,64 60,60 74,64 68,75 60,78 52,75" fill="url(#${u}_goldBright)"/>
+                    <polygon points="52,85 60,82 68,85 64,110 56,110" fill="url(#${u}_goldMid)"/>
+                `,
+                game: `
+                    <polygon points="60,10 56,18 64,18" fill="url(#${u}_goldBright)"/>
+                    <polygon points="52,18 68,18 64,26 56,26" fill="url(#${u}_goldMid)"/>
+                    <polygon points="44,28 60,24 76,28 70,46 50,46" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1"/>
+                    <polygon points="44,28 60,24 60,46 50,46" fill="url(#${u}_goldBright)"/>
+                    <polygon points="46,48 74,48 70,55 50,55" fill="url(#${u}_goldMid)"/>
+                    <polygon points="50,55 60,55 56,94 42,94" fill="url(#${u}_goldBright)"/>
+                    <polygon points="60,55 70,55 78,94 64,94" fill="url(#${u}_goldDark)"/>
+                    <polygon points="54,60 60,60 60,94 52,94" fill="url(#${u}_obsidian)"/>
+                    <polygon points="40,94 80,94 76,110 44,110" fill="url(#${u}_goldMid)"/>
+                `,
+                rage: `
+                    <polygon points="68,12 42,56 62,56 48,108 82,50 60,50" fill="url(#${u}_goldBright)"/>
+                    <polygon points="68,12 62,56 82,50 60,50" fill="url(#${u}_goldMid)"/>
+                    <polygon points="62,56 48,108 82,50" fill="url(#${u}_goldDark)"/>
+                    <polygon points="34,42 46,34 42,50" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="0.9"/>
+                    <polygon points="86,66 74,74 78,58" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="0.9"/>
+                    <polygon points="44,96 60,90 76,96 70,110 50,110" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="0.9"/>
+                `,
+                moment: `
+                    <polygon points="60,12 52,38 60,44" fill="url(#${u}_goldBright)"/>
+                    <polygon points="60,12 68,38 60,44" fill="url(#${u}_goldMid)"/>
+                    <polygon points="24,48 52,40 48,54" fill="url(#${u}_goldBright)"/>
+                    <polygon points="96,48 68,40 72,54" fill="url(#${u}_goldDark)"/>
+                    <polygon points="60,86 52,58 60,52" fill="url(#${u}_goldMid)"/>
+                    <polygon points="60,86 68,58 60,52" fill="url(#${u}_goldDark)"/>
+                    <polygon points="60,30 76,48 60,66 44,48" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1.1"/>
+                    <polygon points="60,36 70,48 60,60 50,48" fill="url(#${u}_goldBright)"/>
+                    <polygon points="52,84 60,80 68,84 65,110 55,110" fill="url(#${u}_goldMid)"/>
+                `,
+                track: `
+                    <polygon points="42,26 78,16 78,28 42,38" fill="url(#${u}_goldBright)"/>
+                    <polygon points="42,38 48,36 48,84 42,84" fill="url(#${u}_goldMid)"/>
+                    <polygon points="72,28 78,28 78,76 72,76" fill="url(#${u}_goldDark)"/>
+                    <polygon points="36,74 48,70 52,82 40,90 30,84" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1"/>
+                    <polygon points="36,76 46,74 44,85" fill="url(#${u}_goldBright)"/>
+                    <polygon points="66,66 78,62 82,74 70,82 60,76" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1"/>
+                    <polygon points="66,68 76,66 74,77" fill="url(#${u}_goldBright)"/>
+                    <polygon points="46,94 60,90 74,94 70,110 50,110" fill="url(#${u}_goldMid)"/>
+                `,
+                discord: `
+                    <polygon points="36,48 42,22 60,16 78,22 84,48 76,48 72,28 60,24 48,28 44,48" fill="url(#${u}_goldBright)"/>
+                    <polygon points="60,16 78,22 84,48 76,48 72,28 60,24" fill="url(#${u}_goldDark)"/>
+                    <polygon points="30,46 44,44 46,72 32,74 26,60" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1"/>
+                    <polygon points="32,50 42,48 42,68 32,68" fill="url(#${u}_goldMid)"/>
+                    <polygon points="90,46 76,44 74,72 88,74 94,60" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1"/>
+                    <polygon points="88,50 78,48 78,68 88,68" fill="url(#${u}_goldDark)"/>
+                    <polygon points="52,52 60,46 68,52 64,66 56,66" fill="url(#${u}_goldBright)"/>
+                    <polygon points="50,76 60,72 70,76 66,110 54,110" fill="url(#${u}_goldMid)"/>
+                `,
+                calm: `
+                    <polygon points="60,16 78,26 88,46 78,66 60,76 42,66 32,46 42,26" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1.1"/>
+                    <polygon points="60,16 78,26 88,46 78,66 60,76 66,60 54,46 66,32" fill="url(#${u}_goldBright)"/>
+                    <polygon points="60,16 42,26 32,46 42,66 60,76 54,60 66,46 54,32" fill="url(#${u}_obsidian)"/>
+                    <polygon points="60,27 65,32 60,37 55,32" fill="url(#${u}_obsidian)"/>
+                    <polygon points="60,55 65,60 60,65 55,60" fill="url(#${u}_goldBright)"/>
+                    <polygon points="48,80 60,76 72,80 68,110 52,110" fill="url(#${u}_goldMid)"/>
+                `,
+                creator: `
+                    <polygon points="60,12 46,32 60,42" fill="url(#${u}_goldBright)"/>
+                    <polygon points="60,12 74,32 60,42" fill="url(#${u}_goldMid)"/>
+                    <polygon points="36,44 60,34 84,44 74,78 60,86 46,78" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1"/>
+                    <polygon points="36,44 60,34 60,64 46,78" fill="url(#${u}_goldMid)"/>
+                    <polygon points="84,44 60,34 60,64 74,78" fill="url(#${u}_goldDark)"/>
+                    <polygon points="60,44 68,54 60,64 52,54" fill="url(#${u}_goldBright)"/>
+                    <polygon points="50,86 60,82 70,86 66,110 54,110" fill="url(#${u}_goldMid)"/>
+                `,
+                conflict: `
+                    <polygon points="34,14 44,20 76,78 68,84" fill="url(#${u}_goldBright)"/>
+                    <polygon points="86,14 76,20 44,78 52,84" fill="url(#${u}_goldMid)"/>
+                    <polygon points="60,36 72,48 60,60 48,48" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="1.1"/>
+                    <polygon points="60,41 66,48 60,55 54,48" fill="url(#${u}_goldBright)"/>
+                    <polygon points="38,76 54,68 58,74 42,82" fill="url(#${u}_goldDark)"/>
+                    <polygon points="82,76 66,68 62,74 78,82" fill="url(#${u}_goldDark)"/>
+                    <polygon points="48,88 60,84 72,88 66,110 54,110" fill="url(#${u}_obsidian)" stroke="url(#${u}_obsidianEdge)" stroke-width="0.9"/>
+                `
+            };
+
+            const body = sculptures[type] || sculptures.freak;
+
+            return `
+                <svg viewBox="0 0 120 134" class="${sizeClass}" aria-hidden="true">
+                    ${defs}
+                    ${pedestal}
+                    ${body}
+                </svg>
+            `;
+        }
+
+        function handleStatuetteTilt(event, el) {
+            const rect = el.getBoundingClientRect();
+            const relX = (event.clientX - rect.left) / rect.width - 0.5;
+            const relY = (event.clientY - rect.top) / rect.height - 0.5;
+            const rotateY = (relX * 26).toFixed(1);
+            const rotateX = (-relY * 18).toFixed(1);
+            el.style.transform = `translateY(-6px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.06)`;
+        }
+
+        function resetStatuetteTilt(el) {
+            if (!el) return;
+            el.style.transform = "";
+        }
+
+        /**
+         * =========================================================================
+         * DIRECT NOMINEE PORTRAITS & REAL COVER ART REGISTRY
+         * Uses the 7 prepared aristocratic portraits (Crimson.png, Porozik.png,
+         * gyrdyyu.png, Zubl1k.png, Germuha86.png, probel.png, molypsis.png)
+         * completely untouched, plus real game & song cover artwork.
+         * =========================================================================
+         */
+        const NOMINEE_PHOTO_STORAGE_KEY = "peak_awards_2026_real_photos_v2";
+
+        const NOMINEE_PROFILES = {
+            crimson: {
+                displayName: "Crimson",
+                defaultFiles: [
+                    "assets/Crimson.webp",
+                    "Crimson.png",
+                    "crimson.png",
+                    "Crimson.jpg",
+                    "crimson.jpg",
+                    "рудеус.jpg"
+                ]
+            },
+            porozik: {
+                displayName: "Porozik",
+                defaultFiles: [
+                    "assets/Porozik.webp",
+                    "Porozik.png",
+                    "porozik.png",
+                    "Porozik.jpg",
+                    "porozik.jpg",
+                    "сергей.jpg"
+                ]
+            },
+            gyrdyyu: {
+                displayName: "gyrdyyu",
+                defaultFiles: [
+                    "assets/gyrdyyu.webp",
+                    "gyrdyyu.png",
+                    "gyrdyyu.jpg",
+                    "арс.jpg"
+                ]
+            },
+            zubl1k: {
+                displayName: "Zubl1k",
+                defaultFiles: [
+                    "assets/Zubl1k.webp",
+                    "Zubl1k.png",
+                    "zubl1k.png",
+                    "Zubl1k.jpg",
+                    "zubl1k.jpg",
+                    "андрей.jpg"
+                ]
+            },
+            germuha86: {
+                displayName: "Germuha86",
+                defaultFiles: [
+                    "assets/Germuha86.webp",
+                    "Germuha86.png",
+                    "germuha86.png",
+                    "Germuha86.jpg",
+                    "germuha86.jpg",
+                    "герман.jpg"
+                ]
+            },
+            probel: {
+                displayName: "probel",
+                defaultFiles: [
+                    "assets/probel.webp",
+                    "probel.png",
+                    "probel.jpg",
+                    "мотя.jpg"
+                ]
+            },
+            molypsis: {
+                displayName: "molypsis",
+                defaultFiles: [
+                    "assets/molypsis(4).webp",
+                    "molypsis.png",
+                    "molypsis.jpg"
+                ]
+            }
+        };
+
+        let customNomineePhotos = {};
+
+        function loadCustomNomineePhotos() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(NOMINEE_PHOTO_STORAGE_KEY));
+                customNomineePhotos = (saved && typeof saved === "object") ? saved : {};
+            } catch (e) {
+                customNomineePhotos = {};
+            }
+        }
+
+        function saveCustomNomineePhotos() {
+            try {
+                localStorage.setItem(NOMINEE_PHOTO_STORAGE_KEY, JSON.stringify(customNomineePhotos));
+            } catch (e) {
+                console.error("Could not persist photos:", e);
+            }
+        }
+
+        function handleNomineePhotoUpload(portraitKey, inputEl) {
+            const file = inputEl && inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                if (evt.target && typeof evt.target.result === "string") {
+                    customNomineePhotos[portraitKey] = evt.target.result;
+                    saveCustomNomineePhotos();
+                    renderAdminPhotoGrid();
+                    if (activeVotingCategory) {
+                        renderNomineesInModal(activeVotingCategory);
+                    }
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openPhotoUploaderPanel() {
+            const panel = document.getElementById("admin-photo-uploader");
+            if (!panel) return;
+            renderAdminPhotoGrid();
+            panel.classList.remove("hidden");
+        }
+
+        function closePhotoUploaderPanel() {
+            const panel = document.getElementById("admin-photo-uploader");
+            if (panel) panel.classList.add("hidden");
+        }
+
+        function renderAdminPhotoGrid() {
+            const grid = document.getElementById("admin-photo-grid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            Object.keys(NOMINEE_PROFILES).forEach((key) => {
+                const prof = NOMINEE_PROFILES[key];
+                const hasCustom = Boolean(customNomineePhotos[key]);
+                const src = customNomineePhotos[key] || prof.defaultFiles[0];
+
+                const cell = document.createElement("label");
+                cell.className = "flex flex-col items-center p-2.5 rounded-xl bg-white/[0.04] hover:bg-gold/10 border border-gold/25 cursor-pointer text-center transition-colors";
+                cell.innerHTML = `
+                    <div class="w-12 h-12 rounded-full overflow-hidden border border-gold/40 bg-black mb-1.5 flex items-center justify-center">
+                        <img src="${src}" alt="${prof.displayName}" class="w-full h-full object-cover object-top" onerror="this.style.display='none'">
+                    </div>
+                    <span class="text-[11px] font-bold text-white truncate w-full">${prof.displayName}</span>
+                    <span class="text-[9px] font-mono ${hasCustom ? 'text-emerald-400' : 'text-gold/80'} mt-0.5">
+                        ${hasCustom ? 'Загружено' : prof.defaultFiles[0]}
+                    </span>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleNomineePhotoUpload('${key}', this)">
+                `;
+                grid.appendChild(cell);
+            });
+        }
+
+        function buildNomineeVisualMarkup(nominee) {
+            if (nominee.noImage) {
+                return `
+                    <div class="nominee-textonly-frame mb-3">
+                        <span class="font-cinzel text-3xl font-black text-gold/75 tracking-widest uppercase">
+                            ${nominee.name.slice(0, 2)}
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-gray-500 mt-2">
+                            Без портрета
+                        </span>
+                    </div>
+                `;
+            }
+
+            if (nominee.coverCandidates && Array.isArray(nominee.coverCandidates) && nominee.coverCandidates.length > 0) {
+                const candidatesJson = JSON.stringify(nominee.coverCandidates).replace(/"/g, "&quot;");
+                const fallbackUrl = nominee.coverFallback || `https://placehold.co/400x400/12141A/D4AF37?text=${encodeURIComponent(nominee.name)}`;
+                return `
+                    <div class="nominee-cover-frame">
+                        <img
+                            src="${nominee.coverCandidates[0]}"
+                            alt="${nominee.name}"
+                            class="nominee-cover-img"
+                            data-candidates="${candidatesJson}"
+                            data-cand-idx="0"
+                            onerror="
+                                const list = JSON.parse(this.dataset.candidates || '[]');
+                                let idx = Number(this.dataset.candIdx || '0') + 1;
+                                if (idx < list.length) {
+                                    this.dataset.candIdx = String(idx);
+                                    this.src = list[idx];
+                                } else if (!this.dataset.fallbackDone) {
+                                    this.dataset.fallbackDone = '1';
+                                    this.src = '${fallbackUrl}';
+                                }
+                            "
+                        />
+                    </div>
+                `;
+            }
+
+            const profile = NOMINEE_PROFILES[nominee.portrait] || NOMINEE_PROFILES.crimson;
+            const customSrc = customNomineePhotos[nominee.portrait];
+            const candidateList = customSrc ? [customSrc, ...profile.defaultFiles] : [...profile.defaultFiles];
+            const candidatesJson = JSON.stringify(candidateList).replace(/"/g, "&quot;");
+            const fallbackPortraitUrl = `https://placehold.co/400x480/12141A/D4AF37?text=${encodeURIComponent(nominee.name)}`;
+
+            return `
+                <div class="nominee-bust-frame">
+                    <img
+                        src="${candidateList[0]}"
+                        alt="${nominee.name}"
+                        class="nominee-direct-portrait"
+                        data-candidates="${candidatesJson}"
+                        data-cand-idx="0"
+                        onerror="
+                            const list = JSON.parse(this.dataset.candidates || '[]');
+                            let idx = Number(this.dataset.candIdx || '0') + 1;
+                            if (idx < list.length) {
+                                this.dataset.candIdx = String(idx);
+                                this.src = list[idx];
+                            } else if (!this.dataset.fallbackDone) {
+                                this.dataset.fallbackDone = '1';
+                                this.src = '${fallbackPortraitUrl}';
+                            }
+                        "
+                    />
+                </div>
+            `;
+        }
+
+        const NOMINEES_BY_CATEGORY = {
+            "Фрик года": [
+                { id: "freak-1", name: "Zubl1k", subtitle: "Участник сообщества", portrait: "zubl1k" },
+                { id: "freak-2", name: "Crimson", subtitle: "Участник сообщества", portrait: "crimson" },
+                { id: "freak-3", name: "molypsis", subtitle: "Участник сообщества", portrait: "molypsis" },
+                { id: "freak-4", name: "gyrdyyu", subtitle: "Участник сообщества", portrait: "gyrdyyu" },
+                { id: "freak-5", name: "Germuha86", subtitle: "Участник сообщества", portrait: "germuha86" }
+            ],
+            "High aura": [
+                { id: "aura-1", name: "molypsis", subtitle: "Аура года", portrait: "molypsis", resourceUrl: "https://disk.yandex.ru/d/dFN-8I_pyUUCtg" },
+                { id: "aura-2", name: "Crimson", subtitle: "Аура года", portrait: "crimson" },
+                { id: "aura-3", name: "Zubl1k", subtitle: "Аура года", portrait: "zubl1k" },
+                { id: "aura-4", name: "gyrdyyu", subtitle: "Аура года", portrait: "gyrdyyu" }
+            ],
+            "Мем года": [
+                { id: "meme-1", name: "10 июя", subtitle: "Crimson", portrait: "crimson" },
+                { id: "meme-2", name: "КОМУУУ??", subtitle: "probel", portrait: "probel" },
+                { id: "meme-3", name: "Деревня Москва", subtitle: "gyrdyyu", portrait: "gyrdyyu" },
+                { id: "meme-4", name: "Фронталка", subtitle: "Zubl1k", portrait: "zubl1k" },
+                { id: "meme-5", name: "Мама Коко", subtitle: "Zubl1k", portrait: "zubl1k", resourceUrl: "https://disk.yandex.ru/i/X_RU7GfbN03IHg" },
+                { id: "meme-6", name: "Компенсация за красные бананы", subtitle: "probel", portrait: "probel" },
+                { id: "meme-7", name: "Ардорчек", subtitle: "Germuha86", portrait: "germuha86" }
+            ],
+            "Игра года": [
+                {
+                    id: "game-1",
+                    name: "Minecraft",
+                    subtitle: "Песочница легенд",
+                    coverCandidates: [
+                        "Minecraft.jpg",
+                        "Minecraft.png",
+                        "https://images.igdb.com/igdb/image/upload/t_cover_big/co49x5.jpg"
+                    ],
+                    coverFallback: "https://placehold.co/400x400/142615/D4AF37?text=Minecraft"
+                },
+                {
+                    id: "game-2",
+                    name: "Dota",
+                    subtitle: "Dota 2",
+                    coverCandidates: [
+                        "Dota.jpg",
+                        "Dota.png",
+                        "Dota 2.jpg",
+                        "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ene.jpg"
+                    ],
+                    coverFallback: "https://placehold.co/400x400/2A1010/D4AF37?text=Dota+2"
+                },
+                {
+                    id: "game-3",
+                    name: "Valorant",
+                    subtitle: "Тактический шутер",
+                    coverCandidates: [
+                        "Valorant.jpg",
+                        "Valorant.png",
+                        "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mvt.jpg"
+                    ],
+                    coverFallback: "https://placehold.co/400x400/2B1219/D4AF37?text=VALORANT"
+                }
+            ],
+            "Самый активный на Discord-сервере": [
+                { id: "dc-1", name: "Porozik", subtitle: "Участник сообщества", portrait: "porozik" },
+                { id: "dc-2", name: "probel", subtitle: "Участник сообщества", portrait: "probel" },
+                { id: "dc-3", name: "Zubl1k", subtitle: "Участник сообщества", portrait: "zubl1k" },
+                { id: "dc-4", name: "gyrdyyu", subtitle: "Участник сообщества", portrait: "gyrdyyu" }
+            ],
+            "Спокойствие года": [
+                { id: "calm-1", name: "probel", subtitle: "Титановый дзен", portrait: "probel" },
+                { id: "calm-2", name: "germuha86", subtitle: "Титановый дзен", portrait: "germuha86" },
+                { id: "calm-3", name: "Porozik", subtitle: "Титановый дзен", portrait: "porozik" }
+            ],
+            "Топ-сигейм-криатор": [
+                { id: "sigame-1", name: "molypsis", subtitle: "Автор паков", portrait: "molypsis" },
+                { id: "sigame-2", name: "gyrdyyu", subtitle: "Автор паков", portrait: "gyrdyyu" },
+                { id: "sigame-3", name: "Zubl1k", subtitle: "Автор паков", portrait: "zubl1k" }
+            ],
+            "Трек года": [
+                {
+                    id: "track-1",
+                    name: "COOOK PARDON",
+                    youtubeUrl: "https://www.youtube.com/watch?v=YUiQmoEisdU",
+                    subtitle: "LvbelC5, AKDO",
+                    coverCandidates: [
+                        "assets/COOOK PARDON - LvbelC5, AKDO.webp",
+                        "COOOK PARDON.jpg",
+                        "COOOK PARDON - LvbelC5, AKDO.jpg",
+                        "COOOK PARDON.png",
+                        "cook pardon.jpg",
+                        "cook pardon.png"
+                    ],
+                    coverFallback: "https://placehold.co/400x400/181A22/D4AF37?text=COOOK+PARDON"
+                },
+                {
+                    id: "track-2",
+                    name: "More (Ещё Один)",
+                    youtubeUrl: "https://www.youtube.com/watch?v=W_eDVQpjYts",
+                    subtitle: "Платина",
+                    coverCandidates: [
+                        "assets/More (Ещё Один) - Платина.webp",
+                        "More (Ещё Один).jpg",
+                        "More (Ещё Один) - Платина.jpg",
+                        "More.jpg",
+                        "More.png",
+                        "more.jpg",
+                        "more.png"
+                    ],
+                    coverFallback: "https://placehold.co/400x400/181A22/D4AF37?text=More"
+                },
+                {
+                    id: "track-3",
+                    name: "Matrix",
+                    youtubeUrl: "https://www.youtube.com/watch?v=GPRzAdFk8BM",
+                    subtitle: "chrmbchrmb",
+                    coverCandidates: [
+                        "assets/Matrix - chrmbchrmb.webp",
+                        "Matrix.jpg",
+                        "Matrix - chrmbchrmb.jpg",
+                        "Matrix.png",
+                        "matrix.jpg",
+                        "matrix.png"
+                    ],
+                    coverFallback: "https://placehold.co/400x400/181A22/D4AF37?text=Matrix"
+                },
+                {
+                    id: "track-4",
+                    name: "ДИНАСТИЯ",
+                    youtubeUrl: "https://www.youtube.com/watch?v=J7NFL-eOxiQ",
+                    subtitle: "madk1d, VILLIAN",
+                    coverCandidates: [
+                        "assets/ДИНАСТИЯ - madk1d, VILLIAN.webp",
+                        "ДИНАСТИЯ.jpg",
+                        "ДИНАСТИЯ - madk1d, VILLIAN.jpg",
+                        "ДИНАСТИЯ.png",
+                        "династия.jpg",
+                        "династия.png"
+                    ],
+                    coverFallback: "https://placehold.co/400x400/181A22/D4AF37?text=%D0%94%D0%98%D0%9D%D0%90%D0%A1%D0%A2%D0%98%D0%AF"
+                }
+            ],
+            "Конфликтёр года": [
+                { id: "conflict-1", name: "gyrdyyu", subtitle: "Участник сообщества", portrait: "gyrdyyu" },
+                { id: "conflict-2", name: "Wirden", subtitle: "Участник сообщества", noImage: true },
+                { id: "conflict-3", name: "molypsis", subtitle: "Участник сообщества", portrait: "molypsis" }
+            ],
+            "Рейдж года": [
+                { id: "rage-1", name: "Zubl1k", subtitle: "Участник сообщества", portrait: "zubl1k" },
+                { id: "rage-2", name: "molypsis", subtitle: "Участник сообщества", portrait: "molypsis" },
+                { id: "rage-3", name: "gyrdyyu", subtitle: "Участник сообщества", portrait: "gyrdyyu" },
+                { id: "rage-4", name: "probel", subtitle: "Участник сообщества", portrait: "probel" }
+            ]
+        };
+
+        /**
+         * Main 5 Nominations (displayed in a 2+3 aristocratic layout)
+         */
+        const MAIN_NOMINATIONS = [
+            {
+                id: "main-1",
+                title: "Фрик года",
+                icon: "fa-crown",
+                statuette: "freak",
+                badge: "Королевская категория",
+                desc: "Номинация где отбирается по своему характеру самый необычный и в тоже время странный человек, который мог ради шутки нести такую чушь но все же она вызывала какую то улыбку"
+            },
+            {
+                id: "main-2",
+                title: "Мем года",
+                icon: "fa-award",
+                statuette: "meme",
+                badge: "Легенда сезона",
+                desc: "Шутка которая смогла запомнится на долго и по сей день вызывает смех"
+            },
+            {
+                id: "main-3",
+                title: "Игра года",
+                icon: "fa-chess-king",
+                statuette: "game",
+                badge: "Выбор игроков",
+                desc: "Игра, в которой были пролиты сотни часов, убиты нервы и пережиты все катки"
+            },
+            {
+                id: "main-4",
+                title: "Рейдж года",
+                icon: "fa-bolt",
+                statuette: "rage",
+                badge: "Эмоциональный пик",
+                desc: "Ну прост рейдж года, тип который больше рейджит W"
+            },
+            {
+                id: "main-5",
+                title: "High aura",
+                icon: "fa-skull",
+                statuette: "moment",
+                badge: "Аура года",
+                desc: "💀"
+            }
+        ];
+
+        /**
+         * Additional 5 Nominations ("Больше номинаций")
+         */
+        const MORE_NOMINATIONS = [
+            {
+                id: "more-1",
+                title: "Трек года",
+                icon: "fa-music",
+                statuette: "track",
+                badge: "Главный хит",
+                desc: "Что заело в голове у всех"
+            },
+            {
+                id: "more-2",
+                title: "Самый активный на Discord-сервере",
+                icon: "fa-headset",
+                statuette: "discord",
+                badge: "Голос сервера",
+                desc: "«Кто вообще выходит из голосовых каналов?»."
+            },
+            {
+                id: "more-3",
+                title: "Спокойствие года",
+                icon: "fa-yin-yang",
+                statuette: "calm",
+                badge: "Титановый дзен",
+                desc: "Номинация для человека с титановым дзеном: его ни забайтит любой рейдж байт, ни любая игра и ситуация"
+            },
+            {
+                id: "more-4",
+                title: "Топ-сигейм-криатор",
+                icon: "fa-palette",
+                statuette: "creator",
+                badge: "Мастер паков",
+                desc: "Автор самых лучших, смешных и качественных паков"
+            },
+            {
+                id: "more-5",
+                title: "Конфликтёр года",
+                icon: "fa-fire-flame-curved",
+                statuette: "conflict",
+                badge: "Генератор споров",
+                desc: "Главный генератор споров, который способен раздуть любое слово в кофликт и втянуть в него весь сервер"
+            }
+        ];
+
+        // Storage keys
+        const USER_VOTES_KEY = "peak_awards_2026_user_votes_v2";
+        const VOTE_TALLIES_KEY = "peak_awards_2026_vote_tallies_v2";
+
+        let userVotes = {};
+        let voteTallies = {};
+        let moreCurrentIndex = 0;
+        let activeVotingCategory = null;
+        let activeAdminTab = "ALL";
+        let isAdminAuthenticated = false;
+
+        /**
+         * Initialize tallies & load persisted state from localStorage
+         */
+        function initVotingState() {
+            try {
+                const savedUserVotes = JSON.parse(localStorage.getItem(USER_VOTES_KEY));
+                userVotes = (savedUserVotes && typeof savedUserVotes === "object") ? savedUserVotes : {};
+            } catch (e) {
+                userVotes = {};
+            }
+
+            try {
+                const savedTallies = JSON.parse(localStorage.getItem(VOTE_TALLIES_KEY));
+                voteTallies = (savedTallies && typeof savedTallies === "object") ? savedTallies : {};
+            } catch (e) {
+                voteTallies = {};
+            }
+
+            Object.keys(NOMINEES_BY_CATEGORY).forEach((catTitle) => {
+                if (!voteTallies[catTitle] || typeof voteTallies[catTitle] !== "object") {
+                    voteTallies[catTitle] = {};
+                }
+                NOMINEES_BY_CATEGORY[catTitle].forEach((nominee) => {
+                    if (typeof voteTallies[catTitle][nominee.id] !== "number") {
+                        voteTallies[catTitle][nominee.id] = 0;
+                    }
+                });
+            });
+
+            persistVotingState();
+        }
+
+        function persistVotingState() {
+            try {
+                localStorage.setItem(USER_VOTES_KEY, JSON.stringify(userVotes));
+                localStorage.setItem(VOTE_TALLIES_KEY, JSON.stringify(voteTallies));
+            } catch (e) {
+                console.error("Failed to save voting state:", e);
+            }
+            updateUserVoteCounter();
+        }
+
+        function updateUserVoteCounter() {
+            const count = Object.keys(userVotes).length;
+            const counterEl = document.getElementById("user-vote-count");
+            if (counterEl) {
+                counterEl.textContent = String(count);
+            }
+        }
+
+        function getAllNominations() {
+            return [...MAIN_NOMINATIONS, ...MORE_NOMINATIONS];
+        }
+
+        function getNominationMetaByTitle(title) {
+            return getAllNominations().find((n) => n.title === title) || {
+                title,
+                icon: "fa-trophy",
+                statuette: "freak",
+                badge: "Номинация",
+                desc: "Выбери своего фаворита в данной категории."
+            };
+        }
+
+        /**
+         * Build Main Nomination Card HTML
+         */
+        function createNominationCardElement(nomination) {
+            const chosenNomineeId = userVotes[nomination.title];
+            const nominees = NOMINEES_BY_CATEGORY[nomination.title] || [];
+            const chosenNominee = nominees.find((n) => n.id === chosenNomineeId);
+            const isVoted = Boolean(chosenNominee);
+
+            const card = document.createElement("article");
+            const isPrimaryNomination = nomination.id === "main-1" || nomination.id === "main-2";
+            card.className = `royal-card main-nomination-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-center relative overflow-hidden ${isPrimaryNomination ? "main-primary-nomination" : ""} ${isVoted ? "voted-card" : ""}`;
+
+            card.innerHTML = `
+                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"></div>
+
+                <div>
+                    <div class="flex items-center justify-end min-h-6 mb-2">
+                        ${isVoted
+                            ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-gold-light bg-gold/10 border border-gold/30 px-2.5 py-1 rounded-full"><i class="fa-solid fa-check"></i> Голос учтён</span>`
+                            : ``}
+                    </div>
+
+                    <div class="statuette-pedestal" onmousemove="handleStatuetteTilt(event, this.firstElementChild)" onmouseleave="resetStatuetteTilt(this.firstElementChild)">
+                        <div class="statuette-3d-wrap">
+                            ${buildFacetedStatuetteSVG(nomination.statuette, "statuette-svg")}
+                        </div>
+                    </div>
+
+                    <h3 class="font-cinzel font-bold text-xl sm:text-2xl text-white mb-3">${nomination.title}</h3>
+                </div>
+
+                <div class="pt-4 border-t border-gold/15 flex flex-col gap-3">
+                    ${isVoted
+                        ? `<div class="text-xs text-gold-light bg-gold/10 border border-gold/30 rounded-xl py-2 px-3 truncate">
+                             Ваш выбор: <strong class="text-white">${chosenNominee.name}</strong>
+                           </div>`
+                        : `<div class="text-xs text-gray-500 py-1">Сделай свой выбор</div>`
+                    }
+
+                    <button
+                        type="button"
+                        onclick="openVoteModal('${nomination.title.replace(/'/g, "\\'")}')"
+                        class="${isVoted ? "btn-gold-outline" : "btn-gold"} w-full py-3.5 px-5 rounded-xl text-xs uppercase tracking-widest cursor-pointer inline-flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid ${isVoted ? "fa-pen-to-square" : "fa-check-to-slot"}"></i>
+                        <span>${isVoted ? "Изменить голос" : "Голосовать"}</span>
+                    </button>
+                </div>
+            `;
+
+            return card;
+        }
+
+        /**
+         * Render Main 5 Nominations (2 on top, 3 on bottom)
+         */
+        function renderMainNominations() {
+            const topContainer = document.getElementById("main-nominations-top");
+            const bottomContainer = document.getElementById("main-nominations-bottom");
+            if (!topContainer || !bottomContainer) return;
+
+            topContainer.innerHTML = "";
+            bottomContainer.innerHTML = "";
+
+            MAIN_NOMINATIONS.slice(0, 2).forEach((nom) => {
+                topContainer.appendChild(createNominationCardElement(nom));
+            });
+
+            MAIN_NOMINATIONS.slice(2, 5).forEach((nom) => {
+                bottomContainer.appendChild(createNominationCardElement(nom));
+            });
+        }
+
+        /**
+         * Render "Больше номинаций" 3D Perspective Carousel
+         */
+        let moreCarouselInitialized = false;
+
+        function getCircularOffset(index, activeIndex, total) {
+            let diff = index - activeIndex;
+            const half = Math.floor(total / 2);
+            if (diff > half) diff -= total;
+            if (diff < -half) diff += total;
+            return diff;
+        }
+
+        function updateMoreCarouselDotsAndCounter(total) {
+            const dotsContainer = document.getElementById("more-dots");
+            const counterLabel = document.getElementById("more-counter-label");
+
+            if (dotsContainer) {
+                dotsContainer.innerHTML = "";
+                for (let i = 0; i < total; i++) {
+                    const dot = document.createElement("button");
+                    dot.type = "button";
+                    dot.setAttribute("aria-label", `Номинация ${i + 1}`);
+                    dot.className = i === moreCurrentIndex
+                        ? "w-8 h-2.5 rounded-full bg-gold transition-all cursor-pointer"
+                        : "w-2.5 h-2.5 rounded-full bg-gold/25 hover:bg-gold/50 transition-all cursor-pointer";
+                    dot.onclick = () => {
+                        moreCurrentIndex = i;
+                        renderMoreNominations();
+                    };
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            if (counterLabel) {
+                const currentFormatted = String(moreCurrentIndex + 1).padStart(2, "0");
+                const totalFormatted = String(total).padStart(2, "0");
+                counterLabel.textContent = `${currentFormatted} / ${totalFormatted}`;
+            }
+        }
+
+        function renderMoreNominations() {
+            const track = document.getElementById("more-carousel-track");
+            if (!track) return;
+
+            const total = MORE_NOMINATIONS.length;
+            const isMobile = window.innerWidth < 768;
+            const sideSpreadX = isMobile ? 165 : 325;
+            const sideDepthZ = isMobile ? -150 : -220;
+            const sideRotateY = isMobile ? 28 : 34;
+
+            if (!moreCarouselInitialized || track.children.length !== total) {
+                track.innerHTML = "";
+                MORE_NOMINATIONS.forEach((nom, idx) => {
+                    const slot = document.createElement("div");
+                    slot.className = "carousel-3d-item";
+                    slot.dataset.index = String(idx);
+                    track.appendChild(slot);
+                });
+                moreCarouselInitialized = true;
+            }
+
+            Array.from(track.children).forEach((slot, idx) => {
+                const nom = MORE_NOMINATIONS[idx];
+                const offset = getCircularOffset(idx, moreCurrentIndex, total);
+                const chosenId = userVotes[nom.title];
+                const chosenNom = (NOMINEES_BY_CATEGORY[nom.title] || []).find((n) => n.id === chosenId);
+
+                slot.classList.remove("is-center", "is-side", "is-hidden-back");
+                slot.onclick = null;
+
+                if (offset === 0) {
+                    slot.classList.add("is-center");
+                    slot.style.transform = "translate3d(-50%, -50%, 40px) rotateY(0deg) rotateX(0deg) scale(1)";
+
+                    slot.innerHTML = `
+                        <article
+                            onmousemove="handleCenterCard3DTilt(event, this)"
+                            onmouseleave="resetCenterCard3DTilt(this)"
+                            class="royal-card rounded-3xl p-7 sm:p-8 text-center relative overflow-hidden border-gold/55 shadow-2xl ${chosenNom ? "voted-card" : ""}"
+                        >
+                            <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+
+                            <div class="flex items-center justify-end mb-2 min-h-6">
+                                ${chosenNom
+                                    ? `<span class="text-[11px] font-semibold text-gold-light bg-gold/10 border border-gold/30 px-2.5 py-1 rounded-full"><i class="fa-solid fa-check"></i> Выбрано</span>`
+                                    : ``}
+                            </div>
+
+                            <div class="statuette-pedestal" style="width: 154px; height: 180px;" onmousemove="handleStatuetteTilt(event, this.firstElementChild)" onmouseleave="resetStatuetteTilt(this.firstElementChild)">
+                                <div class="statuette-3d-wrap">
+                                    ${buildFacetedStatuetteSVG(nom.statuette, "statuette-svg")}
+                                </div>
+                            </div>
+
+                            <h3 class="font-cinzel font-bold text-2xl sm:text-[26px] text-white mb-3 leading-snug">${nom.title}</h3>
+
+                            <div class="pt-4 border-t border-gold/20 flex flex-col gap-3">
+                                ${chosenNom
+                                    ? `<div class="text-xs text-gold-light bg-gold/10 border border-gold/30 rounded-xl py-2 px-3 truncate">
+                                         Ваш выбор: <strong class="text-white">${chosenNom.name}</strong>
+                                       </div>`
+                                    : `<div class="text-xs text-gray-500 py-1">Сделай свой выбор</div>`
+                                }
+                                <button
+                                    type="button"
+                                    onclick="openVoteModal('${nom.title.replace(/'/g, "\\'")}')"
+                                    class="${chosenNom ? "btn-gold-outline" : "btn-gold"} w-full py-3.5 px-6 rounded-xl text-xs uppercase tracking-widest cursor-pointer inline-flex items-center justify-center gap-2"
+                                >
+                                    <i class="fa-solid ${chosenNom ? "fa-pen-to-square" : "fa-check-to-slot"}"></i>
+                                    <span>${chosenNom ? "Изменить голос" : "Голосовать"}</span>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                } else if (offset === -1 || offset === 1) {
+                    slot.classList.add("is-side");
+                    const tx = offset * sideSpreadX;
+                    const rotY = -offset * sideRotateY;
+                    slot.style.transform = `translate3d(calc(-50% + ${tx}px), -50%, ${sideDepthZ}px) rotateY(${rotY}deg) scale(0.84)`;
+                    slot.onclick = () => {
+                        moreCurrentIndex = idx;
+                        renderMoreNominations();
+                    };
+
+                    slot.innerHTML = `
+                        <article class="royal-card rounded-3xl p-5 sm:p-6 text-center relative overflow-hidden">
+                            <div class="statuette-pedestal" style="width: 96px; height: 112px;">
+                                <div class="statuette-3d-wrap">
+                                    ${buildFacetedStatuetteSVG(nom.statuette, "statuette-svg")}
+                                </div>
+                            </div>
+                            <h4 class="font-cinzel font-bold text-lg text-gray-200 line-clamp-2 mb-3">${nom.title}</h4>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-gold/80">
+                                <i class="fa-solid ${offset === -1 ? "fa-arrow-left" : "fa-arrow-right"}"></i>
+                                <span>Перейти</span>
+                            </span>
+                        </article>
+                    `;
+                } else {
+                    slot.classList.add("is-hidden-back");
+                    const dir = offset < 0 ? -1 : 1;
+                    const tx = dir * (sideSpreadX * 1.45);
+                    const rotY = -dir * 52;
+                    slot.style.transform = `translate3d(calc(-50% + ${tx}px), -50%, -420px) rotateY(${rotY}deg) scale(0.62)`;
+                    slot.innerHTML = `
+                        <article class="royal-card rounded-3xl p-5 text-center">
+                            <h4 class="font-cinzel font-bold text-base text-gray-400">${nom.title}</h4>
+                        </article>
+                    `;
+                }
+            });
+
+            updateMoreCarouselDotsAndCounter(total);
+        }
+
+        function handleCenterCard3DTilt(event, cardEl) {
+            if (window.innerWidth < 768) return;
+            const rect = cardEl.getBoundingClientRect();
+            const nx = (event.clientX - rect.left) / rect.width - 0.5;
+            const ny = (event.clientY - rect.top) / rect.height - 0.5;
+            cardEl.style.transform = `rotateX(${(-ny * 9).toFixed(2)}deg) rotateY(${(nx * 11).toFixed(2)}deg)`;
+        }
+
+        function resetCenterCard3DTilt(cardEl) {
+            if (!cardEl) return;
+            cardEl.style.transform = "";
+        }
+
+        function stepMoreCarousel(direction) {
+            const total = MORE_NOMINATIONS.length;
+            moreCurrentIndex = (moreCurrentIndex + direction + total) % total;
+            renderMoreNominations();
+        }
+
+        function renderAllNominationSections() {
+            renderMainNominations();
+            renderMoreNominations();
+        }
+
+        /**
+         * =========================================================================
+         * VOTING MODAL LOGIC (SLAY STYLE)
+         * =========================================================================
+         */
+        function showAnimatedMenu(modal) {
+            if (!modal) return;
+            if (modal._menuAnimationTimer) clearTimeout(modal._menuAnimationTimer);
+            modal.classList.remove("hidden", "ui-menu-closing");
+            modal.classList.add("flex", "ui-menu-opening");
+            modal._menuAnimationTimer = setTimeout(() => {
+                modal.classList.remove("ui-menu-opening");
+                modal._menuAnimationTimer = null;
+            }, 380);
+        }
+
+        function hideAnimatedMenu(modal, afterClose) {
+            if (!modal) return;
+            if (modal._menuAnimationTimer) clearTimeout(modal._menuAnimationTimer);
+            modal.classList.remove("ui-menu-opening");
+            modal.classList.add("ui-menu-closing");
+            modal._menuAnimationTimer = setTimeout(() => {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex", "ui-menu-closing");
+                modal._menuAnimationTimer = null;
+                if (typeof afterClose === "function") afterClose();
+            }, 270);
+        }
+
+        function openVoteModal(categoryTitle) {
+            activeVotingCategory = categoryTitle;
+            const meta = getNominationMetaByTitle(categoryTitle);
+
+            document.getElementById("vote-modal-title").textContent = `Выбери победителя в номинации «${categoryTitle}»`;
+            document.getElementById("vote-modal-desc").textContent = meta.desc;
+            document.getElementById("vote-modal-badge").innerHTML = `<i class="fa-solid ${meta.icon}"></i> ${meta.title}`;
+            document.getElementById("vote-modal-icon").innerHTML = buildFacetedStatuetteSVG(meta.statuette, "w-24 h-28 drop-shadow-[0_12px_22px_rgba(212,175,55,0.35)]");
+
+            updateVoteModalHeaderState(categoryTitle);
+
+            const feedbackBanner = document.getElementById("vote-feedback-banner");
+            feedbackBanner.classList.add("hidden");
+            feedbackBanner.classList.remove("flex");
+
+            renderNomineesInModal(categoryTitle);
+
+            const modal = document.getElementById("vote-modal");
+            showAnimatedMenu(modal);
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeVoteModal() {
+            const modal = document.getElementById("vote-modal");
+            if (modal.classList.contains("hidden")) return;
+            hideAnimatedMenu(modal, () => { activeVotingCategory = null; });
+            document.body.style.overflow = "";
+        }
+
+        const STEAM_PROFILE_URLS = {
+            "Zubl1k": "https://steamcommunity.com/profiles/76561199172294743",
+            "Crimson": "https://steamcommunity.com/profiles/76561199145107467",
+            "molypsis": "https://steamcommunity.com/profiles/76561199231568171/",
+            "gyrdyyu": "https://steamcommunity.com/profiles/76561199195586586",
+            "Germuha86": "https://steamcommunity.com/profiles/76561199173368037",
+            "Porozik": "https://steamcommunity.com/profiles/76561199224868571",
+            "probel": "https://steamcommunity.com/profiles/76561199435582475"
+        };
+
+        function renderNomineesInModal(categoryTitle) {
+            const listContainer = document.getElementById("vote-nominees-list");
+            const nominees = NOMINEES_BY_CATEGORY[categoryTitle] || [];
+            const currentChoiceId = userVotes[categoryTitle];
+
+            listContainer.innerHTML = "";
+
+            if (nominees.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="col-span-full py-14 px-6 rounded-2xl bg-white/[0.02] border border-gold/20 text-center">
+                        <span class="font-cinzel text-lg text-gold-light uppercase tracking-wider block mb-1">Список номинантов скоро появится</span>
+                        <span class="text-xs text-gray-500">В этой категории пока нет кандидатов для голосования</span>
+                    </div>
+                `;
+                return;
+            }
+
+            nominees.forEach((nominee) => {
+                const isSelected = currentChoiceId === nominee.id;
+                const card = document.createElement("div");
+                card.className = `nominee-bust-card w-full max-w-[230px] flex flex-col items-center text-center ${isSelected ? "is-picked" : ""}`;
+
+                card.innerHTML = `
+<div class="cursor-pointer w-full" onclick="castVote('${categoryTitle.replace(/'/g, "\\'")}', '${nominee.id}')">
+                        ${buildNomineeVisualMarkup(nominee)}
+                    </div>
+
+                    <h4 class="font-cinzel font-bold text-base sm:text-lg tracking-wider uppercase mt-1 ${isSelected ? "text-gold-light" : "text-white"}">
+                        ${nominee.name}
+                    </h4>
+
+                    <p class="text-xs text-gold/85 mt-1 mb-4 px-2 line-clamp-1">
+                        ${STEAM_PROFILE_URLS[nominee.name]
+                            ? `<a href="${STEAM_PROFILE_URLS[nominee.name]}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="underline underline-offset-2 hover:text-gold-light transition-colors">Профиль Steam</a>`
+                            : nominee.subtitle}
+                    </p>
+                    ${nominee.youtubeUrl
+                        ? `<a href="${nominee.youtubeUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-red-400/40 bg-red-500/10 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-red-200 hover:bg-red-500/20 hover:border-red-300/70 transition-colors"><i class="fa-brands fa-youtube"></i> Слушать на YouTube</a>`
+                        : ""}
+                    ${nominee.resourceUrl
+                        ? `<a href="${nominee.resourceUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/10 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-sky-200 hover:bg-sky-500/20 hover:border-sky-300/70 transition-colors"><i class="fa-brands fa-yandex"></i> Открыть на Яндекс Диске</a>`
+                        : ""}
+
+                    <button type="button" onclick="castVote('${categoryTitle.replace(/'/g, "\\'")}', '${nominee.id}')" class="faceted-btn ${isSelected ? "is-selected" : ""} w-44 py-2.5 px-4 text-[11px] font-bold uppercase tracking-widest cursor-pointer">
+                        ${isSelected ? "Отменить выбор" : "Выбрать"}
+                    </button>
+                `;
+
+                listContainer.appendChild(card);
+            });
+        }
+
+        function getNomineeById(categoryTitle, nomineeId) {
+            const list = NOMINEES_BY_CATEGORY[categoryTitle] || [];
+            return list.find((item) => item.id === nomineeId) || null;
+        }
+
+        function cancelVoteInActiveCategory() {
+            if (!activeVotingCategory) {
+                return;
+            }
+            const previousChoiceId = userVotes[activeVotingCategory];
+            if (
+                previousChoiceId &&
+                voteTallies[activeVotingCategory] &&
+                typeof voteTallies[activeVotingCategory][previousChoiceId] === "number"
+            ) {
+                voteTallies[activeVotingCategory][previousChoiceId] = Math.max(
+                    0,
+                    voteTallies[activeVotingCategory][previousChoiceId] - 1
+                );
+            }
+            delete userVotes[activeVotingCategory];
+            persistVotingState();
+            renderNomineesInModal(activeVotingCategory);
+            updateVoteModalHeaderState(activeVotingCategory);
+            renderAllNominationSections();
+        }
+
+        function castVote(categoryTitle, nomineeId) {
+            const nominee = getNomineeById(categoryTitle, nomineeId);
+            if (!nominee) {
+                return;
+            }
+
+            if (userVotes[categoryTitle] === nomineeId) {
+                cancelVoteInActiveCategory();
+                return;
+            }
+
+            if (!voteTallies[categoryTitle]) {
+                voteTallies[categoryTitle] = {};
+            }
+            if (typeof voteTallies[categoryTitle][nomineeId] !== "number") {
+                voteTallies[categoryTitle][nomineeId] = 0;
+            }
+
+            const previousChoiceId = userVotes[categoryTitle];
+
+            if (previousChoiceId && previousChoiceId !== nomineeId) {
+                if (
+                    typeof voteTallies[categoryTitle][previousChoiceId] === "number" &&
+                    voteTallies[categoryTitle][previousChoiceId] > 0
+                ) {
+                    voteTallies[categoryTitle][previousChoiceId] -= 1;
+                }
+                voteTallies[categoryTitle][nomineeId] += 1;
+            } else if (!previousChoiceId) {
+                voteTallies[categoryTitle][nomineeId] += 1;
+            }
+
+            userVotes[categoryTitle] = nomineeId;
+            persistVotingState();
+            renderNomineesInModal(categoryTitle);
+            updateVoteModalHeaderState(categoryTitle);
+            renderAllNominationSections();
+
+            const banner = document.getElementById("vote-feedback-banner");
+            const feedbackText = document.getElementById("vote-feedback-text");
+            if (banner && feedbackText) {
+                feedbackText.textContent = `Ваш голос за «${nominee.name}» в номинации «${categoryTitle}» учтён!`;
+                banner.classList.remove("hidden");
+                banner.classList.add("flex");
+            }
+        }
+
+        function updateVoteModalHeaderState(categoryTitle) {
+            const cancelWrap = document.getElementById("vote-cancel-wrap");
+            if (!cancelWrap) {
+                return;
+            }
+            if (userVotes[categoryTitle]) {
+                cancelWrap.classList.remove("hidden");
+            } else {
+                cancelWrap.classList.add("hidden");
+            }
+        }
+
+        /**
+         * =========================================================================
+         * HIDDEN ADMIN PANEL (KEY: F8 | PASSWORD: 7492640)
+         * =========================================================================
+         */
+        function openAdminModal() {
+            const modal = document.getElementById("admin-modal");
+            const loginBox = document.getElementById("admin-login-box");
+            const dashBox = document.getElementById("admin-dashboard-box");
+            const errEl = document.getElementById("admin-login-error");
+            const passInput = document.getElementById("admin-password-input");
+
+            errEl.classList.add("hidden");
+            showAnimatedMenu(modal);
+            document.body.style.overflow = "hidden";
+
+            if (isAdminAuthenticated) {
+                loginBox.classList.add("hidden");
+                dashBox.classList.remove("hidden");
+                dashBox.classList.add("flex");
+                renderAdminDashboard();
+            } else {
+                dashBox.classList.add("hidden");
+                dashBox.classList.remove("flex");
+                loginBox.classList.remove("hidden");
+                passInput.value = "";
+                setTimeout(() => passInput.focus(), 50);
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById("admin-modal");
+            if (modal.classList.contains("hidden")) return;
+            hideAnimatedMenu(modal, () => cancelResetAllVotes());
+            document.body.style.overflow = "";
+        }
+
+        function requestResetAllVotes() {
+            const confirmBar = document.getElementById("admin-confirm-reset-bar");
+            if (confirmBar) {
+                confirmBar.classList.remove("hidden");
+            }
+        }
+
+        function cancelResetAllVotes() {
+            const confirmBar = document.getElementById("admin-confirm-reset-bar");
+            if (confirmBar) {
+                confirmBar.classList.add("hidden");
+            }
+        }
+
+        function confirmResetAllVotes() {
+            userVotes = {};
+            voteTallies = {};
+            Object.keys(NOMINEES_BY_CATEGORY).forEach((catTitle) => {
+                voteTallies[catTitle] = {};
+                NOMINEES_BY_CATEGORY[catTitle].forEach((nominee) => {
+                    voteTallies[catTitle][nominee.id] = 0;
+                });
+            });
+            persistVotingState();
+            renderAllNominationSections();
+            renderAdminDashboard();
+            cancelResetAllVotes();
+        }
+
+        function renderAdminDashboard() {
+            const tabsContainer = document.getElementById("admin-category-tabs");
+            const contentContainer = document.getElementById("admin-results-content");
+            if (!tabsContainer || !contentContainer) return;
+
+            const allCategories = getAllNominations().map((n) => n.title);
+
+            tabsContainer.innerHTML = "";
+            const allTab = document.createElement("button");
+            allTab.type = "button";
+            allTab.textContent = "Все номинации (10)";
+            allTab.className = activeAdminTab === "ALL"
+                ? "btn-gold px-3.5 py-2 rounded-xl text-xs whitespace-nowrap cursor-pointer"
+                : "btn-gold-outline px-3.5 py-2 rounded-xl text-xs whitespace-nowrap cursor-pointer";
+            allTab.onclick = () => {
+                activeAdminTab = "ALL";
+                renderAdminDashboard();
+            };
+            tabsContainer.appendChild(allTab);
+
+            allCategories.forEach((catTitle) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = catTitle;
+                btn.className = activeAdminTab === catTitle
+                    ? "btn-gold px-3.5 py-2 rounded-xl text-xs whitespace-nowrap cursor-pointer"
+                    : "btn-gold-outline px-3.5 py-2 rounded-xl text-xs whitespace-nowrap cursor-pointer";
+                btn.onclick = () => {
+                    activeAdminTab = catTitle;
+                    renderAdminDashboard();
+                };
+                tabsContainer.appendChild(btn);
+            });
+
+            const categoriesToRender = activeAdminTab === "ALL" ? allCategories : [activeAdminTab];
+            contentContainer.innerHTML = "";
+
+            categoriesToRender.forEach((catTitle) => {
+                const nominees = NOMINEES_BY_CATEGORY[catTitle] || [];
+                const catTallies = voteTallies[catTitle] || {};
+                const totalVotesInCat = nominees.reduce((sum, n) => sum + (catTallies[n.id] || 0), 0);
+
+                const sortedNominees = [...nominees].sort((a, b) => (catTallies[b.id] || 0) - (catTallies[a.id] || 0));
+
+                const block = document.createElement("div");
+                block.className = "p-5 rounded-2xl bg-white/[0.03] border border-gold/20 space-y-3";
+
+                let rowsHtml = "";
+                if (sortedNominees.length === 0) {
+                    rowsHtml = `<p class="text-xs text-gray-500 py-2">Список номинантов пока пуст.</p>`;
+                } else {
+                    sortedNominees.forEach((nom, idx) => {
+                        const votes = catTallies[nom.id] || 0;
+                        const pct = totalVotesInCat > 0 ? Math.round((votes / totalVotesInCat) * 100) : 0;
+                        const isLeader = idx === 0 && votes > 0;
+
+                        rowsHtml += `
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between text-xs">
+                                    <div class="flex items-center gap-2">
+                                        ${isLeader ? `<i class="fa-solid fa-crown text-gold"></i>` : `<span class="text-gray-500 font-mono">#${idx + 1}</span>`}
+                                        <span class="font-semibold ${isLeader ? "text-gold-light" : "text-gray-200"}">${nom.name}</span>
+                                        <span class="text-gray-500 hidden sm:inline">• ${nom.subtitle}</span>
+                                    </div>
+                                    <div class="font-mono text-gray-300">
+                                        <strong class="text-white">${votes}</strong> голосов <span class="text-gold">(${pct}%)</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-black/60 overflow-hidden border border-white/5">
+                                    <div class="h-full rounded-full transition-all duration-500 ${isLeader ? "bg-gradient-to-r from-gold-dark via-gold to-gold-light" : "bg-gold/45"}" style="width: ${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                block.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-gold/15 pb-2.5">
+                        <h4 class="font-cinzel font-bold text-base sm:text-lg text-gold-light">${catTitle}</h4>
+                        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full">Всего голосов: <strong class="text-white">${totalVotesInCat}</strong></span>
+                    </div>
+                    <div class="space-y-3 pt-1">
+                        ${rowsHtml}
+                    </div>
+                `;
+
+                contentContainer.appendChild(block);
+            });
+        }
+
+        /**
+         * =========================================================================
+         * SUBTLE GOLD DUST AMBIENT PARTICLES (CANVAS)
+         * =========================================================================
+         */
+        function initGoldParticles() {
+            const canvas = document.getElementById("gold-particles");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+
+            const count = Math.min(45, Math.floor(window.innerWidth / 30));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.8 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -Math.random() * 0.35 - 0.1,
+                    alpha: Math.random() * 0.55 + 0.15
+                });
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x < -10) p.x = canvas.width + 10;
+                    if (p.x > canvas.width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+
+            animateParticles();
+        }
+
+        function closeMobileNav() {
+            const mobileNav = document.getElementById("mobile-nav");
+            if (mobileNav) mobileNav.classList.add("hidden");
+        }
+
+        /**
+         * =========================================================================
+         * INITIALIZATION & GLOBAL EVENT LISTENERS
+         * =========================================================================
+         */
+        window.addEventListener("DOMContentLoaded", () => {
+            loadCustomNomineePhotos();
+            initVotingState();
+            renderAllNominationSections();
+            initGoldParticles();
+
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const mobileNav = document.getElementById("mobile-nav");
+            if (mobileBtn && mobileNav) {
+                mobileBtn.addEventListener("click", () => {
+                    mobileNav.classList.toggle("hidden");
+                });
+            }
+
+            const prevBtn = document.getElementById("more-prev-btn");
+            const nextBtn = document.getElementById("more-next-btn");
+            if (prevBtn) prevBtn.addEventListener("click", () => stepMoreCarousel(-1));
+            if (nextBtn) nextBtn.addEventListener("click", () => stepMoreCarousel(1));
+
+            const carouselStage = document.getElementById("more-carousel-stage");
+            if (carouselStage) {
+                let touchStartX = 0;
+                carouselStage.addEventListener("touchstart", (e) => {
+                    touchStartX = e.changedTouches[0].clientX;
+                }, { passive: true });
+
+                carouselStage.addEventListener("touchend", (e) => {
+                    const deltaX = e.changedTouches[0].clientX - touchStartX;
+                    if (Math.abs(deltaX) > 45) {
+                        stepMoreCarousel(deltaX < 0 ? 1 : -1);
+                    }
+                }, { passive: true });
+            }
+
+            window.addEventListener("resize", () => {
+                renderMoreNominations();
+            });
+
+            const loginForm = document.getElementById("admin-login-form");
+            if (loginForm) {
+                loginForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const input = document.getElementById("admin-password-input");
+                    const errEl = document.getElementById("admin-login-error");
+                    if (input.value.trim() === "7492640") {
+                        isAdminAuthenticated = true;
+                        errEl.classList.add("hidden");
+                        document.getElementById("admin-login-box").classList.add("hidden");
+                        const dashBox = document.getElementById("admin-dashboard-box");
+                        dashBox.classList.remove("hidden");
+                        dashBox.classList.add("flex");
+                        renderAdminDashboard();
+                    } else {
+                        errEl.classList.remove("hidden");
+                        input.focus();
+                    }
+                });
+            }
+
+            document.getElementById("vote-modal").addEventListener("click", (e) => {
+                if (e.target.id === "vote-modal") closeVoteModal();
+            });
+
+            document.getElementById("admin-modal").addEventListener("click", (e) => {
+                if (e.target.id === "admin-modal") closeAdminModal();
+            });
+        });
+
+
+        function updateAwardsCountdown() {
+            const target = new Date(2026, 11, 13, 0, 0, 0, 0).getTime();
+            const remaining = Math.max(0, target - Date.now());
+            const days = Math.floor(remaining / 86400000);
+            const hours = Math.floor((remaining % 86400000) / 3600000);
+            const minutes = Math.floor((remaining % 3600000) / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+            const values = {
+                "countdown-days": String(days).padStart(3, "0"),
+                "countdown-hours": String(hours).padStart(2, "0"),
+                "countdown-minutes": String(minutes).padStart(2, "0"),
+                "countdown-seconds": String(seconds).padStart(2, "0")
+            };
+            Object.entries(values).forEach(([id, value]) => {
+                const node = document.getElementById(id);
+                if (node) node.textContent = value;
+            });
+        }
+        updateAwardsCountdown();
+        setInterval(updateAwardsCountdown, 1000);
+
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "F8" || e.code === "F8") {
+                e.preventDefault();
+                const adminModal = document.getElementById("admin-modal");
+                if (adminModal && !adminModal.classList.contains("hidden")) {
+                    closeAdminModal();
+                } else {
+                    openAdminModal();
+                }
+            } else if (e.key === "Escape") {
+                closeVoteModal();
+                closeAdminModal();
+            } else if (
+                e.key === "ArrowLeft" &&
+                document.getElementById("vote-modal").classList.contains("hidden") &&
+                document.getElementById("admin-modal").classList.contains("hidden")
+            ) {
+                stepMoreCarousel(-1);
+            } else if (
+                e.key === "ArrowRight" &&
+                document.getElementById("vote-modal").classList.contains("hidden") &&
+                document.getElementById("admin-modal").classList.contains("hidden")
+            ) {
+                stepMoreCarousel(1);
+            }
+        });
+    </script>
+</body>
+</html>
